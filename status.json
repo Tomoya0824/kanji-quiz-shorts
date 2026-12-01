@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T18:21:40.862Z",
+  "updated": "2026-12-01T22:21:42.815Z",
   "last_error": null,
   "uploaded": {
     "002": {
@@ -291,6 +291,11 @@
       "id": "dQrXvWGjiOI",
       "date": "2026-12-01",
       "at": "2026-12-01T10:21:42.117Z"
+    },
+    "060": {
+      "id": "4BJhX_Qnnys",
+      "date": "2026-12-02",
+      "at": "2026-12-01T22:21:42.003Z"
     }
   },
   "stats": {
@@ -550,8 +555,8 @@
       "comments": 0
     },
     "vbLeLQ_tlps": {
-      "views": 1186,
-      "likes": 51,
+      "views": 1189,
+      "likes": 52,
       "comments": 0
     },
     "2PzacVxCuU0": {
@@ -570,18 +575,23 @@
       "comments": 0
     },
     "GO_gOMfEcow": {
-      "views": 862,
+      "views": 861,
       "likes": 5,
       "comments": 0
     },
     "crh4dHeS_yY": {
-      "views": 1044,
+      "views": 1042,
       "likes": 18,
       "comments": 0
     },
     "dQrXvWGjiOI": {
-      "views": 810,
+      "views": 884,
       "likes": 24,
+      "comments": 0
+    },
+    "4BJhX_Qnnys": {
+      "views": 0,
+      "likes": 0,
       "comments": 0
     },
     "rEfvBEAqZ4s": {
