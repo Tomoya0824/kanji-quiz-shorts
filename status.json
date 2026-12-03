@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T18:21:41.575Z",
+  "updated": "2026-12-03T22:21:42.814Z",
   "last_error": null,
   "uploaded": {
     "002": {
@@ -311,6 +311,11 @@
       "id": "EFoz1PQzQGo",
       "date": "2026-12-03",
       "at": "2026-12-03T10:21:42.055Z"
+    },
+    "064": {
+      "id": "stJq6kndSls",
+      "date": "2026-12-04",
+      "at": "2026-12-03T22:21:41.989Z"
     }
   },
   "stats": {
@@ -505,7 +510,7 @@
       "comments": 0
     },
     "A4R7dpcCc0g": {
-      "views": 1024,
+      "views": 1023,
       "likes": 8,
       "comments": 0
     },
@@ -605,7 +610,7 @@
       "comments": 0
     },
     "4BJhX_Qnnys": {
-      "views": 1137,
+      "views": 1141,
       "likes": 47,
       "comments": 0
     },
@@ -615,13 +620,18 @@
       "comments": 0
     },
     "Uh-FqyUOOM4": {
-      "views": 961,
+      "views": 954,
       "likes": 6,
       "comments": 0
     },
     "EFoz1PQzQGo": {
-      "views": 1110,
-      "likes": 12,
+      "views": 1122,
+      "likes": 13,
+      "comments": 0
+    },
+    "stJq6kndSls": {
+      "views": 0,
+      "likes": 0,
       "comments": 0
     },
     "rEfvBEAqZ4s": {
