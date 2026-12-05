@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T06:21:40.970Z",
+  "updated": "2026-12-05T10:21:42.838Z",
   "last_error": null,
   "uploaded": {
     "002": {
@@ -326,6 +326,11 @@
       "id": "BDLd6ghBPgs",
       "date": "2026-12-05",
       "at": "2026-12-04T22:21:42.307Z"
+    },
+    "067": {
+      "id": "T_fRR-3X_UI",
+      "date": "2026-12-05",
+      "at": "2026-12-05T10:21:41.839Z"
     }
   },
   "stats": {
@@ -585,7 +590,7 @@
       "comments": 0
     },
     "vbLeLQ_tlps": {
-      "views": 1213,
+      "views": 1214,
       "likes": 55,
       "comments": 0
     },
@@ -596,62 +601,67 @@
     },
     "Zvq8tGMFHA4": {
       "views": 1092,
-      "likes": 15,
+      "likes": 16,
       "comments": 0
     },
     "H4xV63Gidic": {
       "views": 772,
-      "likes": 1,
+      "likes": 2,
       "comments": 0
     },
     "GO_gOMfEcow": {
       "views": 1062,
-      "likes": 5,
+      "likes": 6,
       "comments": 0
     },
     "crh4dHeS_yY": {
       "views": 1055,
-      "likes": 20,
+      "likes": 21,
       "comments": 0
     },
     "dQrXvWGjiOI": {
-      "views": 1155,
-      "likes": 39,
+      "views": 1160,
+      "likes": 40,
       "comments": 1
     },
     "4BJhX_Qnnys": {
-      "views": 1200,
-      "likes": 63,
+      "views": 1201,
+      "likes": 65,
       "comments": 0
     },
     "iFOEO5e6vLM": {
       "views": 1038,
-      "likes": 1,
+      "likes": 2,
       "comments": 0
     },
     "Uh-FqyUOOM4": {
       "views": 1103,
-      "likes": 7,
+      "likes": 8,
       "comments": 0
     },
     "EFoz1PQzQGo": {
-      "views": 1090,
-      "likes": 60,
+      "views": 1122,
+      "likes": 63,
       "comments": 0
     },
     "stJq6kndSls": {
-      "views": 1028,
-      "likes": 6,
-      "comments": 0
-    },
-    "c7OY3vNXw-M": {
-      "views": 858,
+      "views": 1055,
       "likes": 7,
       "comments": 0
     },
+    "c7OY3vNXw-M": {
+      "views": 869,
+      "likes": 9,
+      "comments": 1
+    },
     "BDLd6ghBPgs": {
-      "views": 920,
-      "likes": 2,
+      "views": 929,
+      "likes": 8,
+      "comments": 0
+    },
+    "T_fRR-3X_UI": {
+      "views": 0,
+      "likes": 0,
       "comments": 0
     },
     "rEfvBEAqZ4s": {
