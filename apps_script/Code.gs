@@ -16,6 +16,7 @@ const REPO = 'kanji-quiz-shorts';
 const REPO_RAW = 'https://raw.githubusercontent.com/' + OWNER + '/' + REPO + '/main/';
 const MAX_UPLOADS_PER_DAY = 4;          // 安全のための上限（日本時間で1日あたり。ショート3本＋日曜のまとめ動画1本）
 const STATS_INTERVAL_HOURS = 3;         // 再生数を書き込む間隔
+const THUMBS_PER_RUN = 2;               // 1回の実行で表紙を設定する本数（API の1日の上限に収めるため）
 
 /** 時間主導トリガー（1時間ごと）で実行する本体。 */
 function uploadNext() {
@@ -62,6 +63,12 @@ function uploadNext() {
   } catch (e) {
     props.setProperty('last_error', new Date().toISOString() + ' ' + String(e));
     changed = true;
+  }
+  try {
+    if (setThumbnails_()) changed = true;   // 投稿済みショートに、答えの出ていない表紙を設定する
+  } catch (e) {
+    props.setProperty('thumbs_error', new Date().toISOString() + ' ' + String(e).slice(0, 300));
+    changed = true;
   } finally {
     lock.releaseLock();
   }
@@ -102,6 +109,8 @@ function pushStatus() {
     uploaded: uploaded,
     stats: stats,
     analytics: fetchAnalytics_(ids),
+    thumbs: JSON.parse(props.getProperty('thumbs') || '{}'),
+    thumbs_error: props.getProperty('thumbs_error') || null,
   };
   githubPut_('status.json', JSON.stringify(status, null, 2), 'Apps Script: 投稿結果と再生数を更新');
   props.setProperty('last_status_push', String(Date.now()));
@@ -168,6 +177,59 @@ function fetchAnalytics_(ids) {
   } catch (e) {
     return { error: String(e).slice(0, 200) };
   }
+}
+
+/**
+ * チャンネルの一覧に答えが見えないよう、videos/NNN_cover.jpg を各ショートの表紙（サムネイル）に設定する。
+ * 投稿直後は YouTube の処理が終わるまで待つ（処理中に設定すると反映されないため）。
+ * 権限エラー（チャンネル未確認など）が出たら24時間は試さない。結果は status.json の thumbs に出る。
+ */
+function setThumbnails_() {
+  const props = PropertiesService.getScriptProperties();
+  const blockedUntil = Number(props.getProperty('thumbs_blocked_until') || 0);
+  if (Date.now() < blockedUntil) return false;
+  const uploaded = JSON.parse(props.getProperty('uploaded') || '{}');
+  const thumbs = JSON.parse(props.getProperty('thumbs') || '{}');
+  const todo = Object.keys(uploaded)
+    .filter(n => !thumbs[n] && !n.startsWith('L'))
+    .sort((a, b) => b.localeCompare(a))   // 新しい動画から
+    .slice(0, THUMBS_PER_RUN);
+  let changed = false;
+  for (const n of todo) {
+    const id = uploaded[n].id;
+    const v = YouTube.Videos.list('status,processingDetails', { id: id }).items || [];
+    if (!v.length) { thumbs[n] = { error: 'video not found' }; changed = true; continue; }
+    const st = v[0].processingDetails ? v[0].processingDetails.processingStatus : '';
+    if (v[0].status.uploadStatus !== 'processed' && st !== 'succeeded') continue;  // まだ処理中：次回
+    const res = UrlFetchApp.fetch(REPO_RAW + 'videos/' + n + '_cover.jpg?t=' + Date.now(), { muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) { thumbs[n] = { error: 'no cover ' + res.getResponseCode() }; changed = true; continue; }
+    try {
+      YouTube.Thumbnails.set(id, res.getBlob().setContentType('image/jpeg'));
+      thumbs[n] = { at: new Date().toISOString() };
+      props.deleteProperty('thumbs_error');
+    } catch (e) {
+      const msg = String(e);
+      props.setProperty('thumbs_error', new Date().toISOString() + ' ' + n + ' ' + msg.slice(0, 300));
+      if (/forbidden|permission|403|verif/i.test(msg)) {
+        props.setProperty('thumbs_blocked_until', String(Date.now() + 24 * 3600 * 1000));
+        props.setProperty('thumbs', JSON.stringify(thumbs));
+        return true;
+      }
+      thumbs[n] = { error: msg.slice(0, 120) };
+    }
+    changed = true;
+  }
+  props.setProperty('thumbs', JSON.stringify(thumbs));
+  return changed;
+}
+
+/** 動作確認用：手動で実行すると表紙の設定を1回だけ試す（結果は実行ログと status.json に出る）。 */
+function testThumbnails() {
+  PropertiesService.getScriptProperties().deleteProperty('thumbs_blocked_until');
+  Logger.log(setThumbnails_());
+  Logger.log(PropertiesService.getScriptProperties().getProperty('thumbs'));
+  Logger.log(PropertiesService.getScriptProperties().getProperty('thumbs_error'));
+  pushStatus();
 }
 
 // ---------- helpers ----------

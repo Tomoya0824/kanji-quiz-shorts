@@ -310,6 +310,24 @@ def set_timings(reveal, anim=False):
     else:        # 答えは見せず、コメントで答えてもらう（標準）
         T_HOOK, T_COUNT0, T_COUNT1, T_REVEAL, T_CTA, T_LOOP, T_END = 0.0, 0.8, 5.8, 99.0, 5.8, 8.3, 8.8
 
+def make_cover(q, outpath):
+    """チャンネルの一覧に出す表紙（9:16）。答えが分からない問題画面に「答えは動画で」を重ねる。"""
+    global ANIM
+    ANIM = False
+    set_timings(True, False)
+    bg = make_background()
+    img = _frame(0.0, q, bg)
+    img.paste(bg.crop((0, 1560, W, H)), (0, 1560))  # 下の案内文を消して大きなバッジに
+    d = ImageDraw.Draw(img, "RGBA")
+    d.rounded_rectangle([110, 1600, W - 110, 1760], 80, fill=ACCENT + (255,))
+    text_center(d, W / 2, 1680, "答えは動画で！", font(FONT_BLACK, 84), (25, 25, 45))
+    text_center(d, W / 2, 1835, "A・B・C どれ？", font(FONT_BLACK, 56), WHITE)
+    img.convert("RGB").save(outpath, "JPEG", quality=88)
+    print("cover", outpath)
+
+def cover_path(outpath):
+    return str(Path(outpath).with_name(Path(outpath).stem + "_cover.jpg"))
+
 def main(qpath, outpath):
     q = json.loads(Path(qpath).read_text(encoding="utf-8"))
     global ANIM
@@ -331,6 +349,10 @@ def main(qpath, outpath):
     proc.stdin.close(); proc.wait()
     wav.unlink()
     print("done", outpath)
+    make_cover(q, cover_path(outpath))  # 一覧用の表紙も一緒に作る（Apps Script が投稿後に設定する）
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    if sys.argv[1] == "--cover":  # 表紙だけ作る：python3 make_short.py --cover quiz.json out_cover.jpg
+        make_cover(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")), sys.argv[3])
+    else:
+        main(sys.argv[1], sys.argv[2])

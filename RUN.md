@@ -83,11 +83,12 @@ python3 make_short.py quizzes/NNN.json videos/NNN.mp4
 - 動画は約13.4秒。8秒のフレームで正解・意味・解説がすべて読めること（解説が途中で切れていないこと）。
 - 実験 E1 の新版（JSON に `"anim": "eliminate"`）は約12.0秒。確認フレームは 0・2・4.5・6.5・7.6・9.5秒（`experiments.md` 参照）。どの枠を新版にするかも `experiments.md` に従う。
 - `queue.json` に積む title に答えが含まれていないことを確認する。
+- `make_short.py` は表紙 `videos/NNN_cover.jpg`（問題画面＋「答えは動画で！」、答えは出ない）も一緒に作る。表紙も目視して、**答えが見えていないこと**を確認し、動画と一緒にコミットする。Apps Script が投稿後にこれを YouTube の表紙に設定する（2026-12-11 オーナー指摘：チャンネルのショート一覧で答えが見えていた）。`status.json` の `thumbs_error` に何か出ていたら報告する。
 
 ## 7. 投稿待ちリストに積んで push
 - `queue.json` の `items` に追加：
   `{"nnn": "NNN", "video_path": "videos/NNN.mp4", "title": …, "description": …, "tags": […], "privacy": "public", "created": "ISO日時"}`
-- `quizzes/NNN.json`・`videos/NNN.mp4`・`queue.json`・`stats.csv` 等をコミットし、`git pull --rebase` してから main に push。
+- `quizzes/NNN.json`・`videos/NNN.mp4`・`videos/NNN_cover.jpg`・`queue.json`・`stats.csv` 等をコミットし、`git pull --rebase` してから main に push。
 - `log.md` に `日付 枠 NNN category 問題の要約 (待機中)` を1行追記して push（URL は次回以降に追記される）。
 - 失敗したらその回は積まない。理由を `log.md` に書いて終了（やり直しで2本積まない）。
 - **`queue.json` に未投稿が3本以上たまっていたら、新しく積まずに終了**し、Apps Script の停止として報告する。
