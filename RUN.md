@@ -123,6 +123,8 @@ python3 make_short.py quizzes/NNN.json videos/NNN.mp4
 
 満たしたら、スケジュールタスク `trig_01V4JuSBHgStCU5D6zxyeLUh` の cron を `CRON_TZ=Asia/Tokyo 46 6,11,18 * * *` に更新する（`update_trigger`。プロンプトは変更しない）。
 
+> 2026-12-11 オーナー決定：1日3本で続ける（cron は `46 6,11,18`）。下の「戻す条件」に当たっても**自動では戻さず**、PushNotification でオーナーに数字を添えて相談する。
+
 **3本 → 2本に戻す条件（どれか1つ）**
 - 3本にしてから2週間以上たち、72時間再生数の平均が2本時代の平均の70%未満に落ちた
 - 投稿の詰まり・失敗が週に2回以上出た
