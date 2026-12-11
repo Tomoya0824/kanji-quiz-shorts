@@ -19,6 +19,11 @@ CORRECT = (52, 199, 120)
 WHITE = (255, 255, 255)
 DIM = (120, 120, 150)
 LABELS = ["A", "B", "C"]
+WRONG = (235, 70, 80)
+# 実験 E1（experiments.md）：q["anim"] == "eliminate" のとき、不正解を1つずつ消してから正解を出す
+ANIM = False
+T_ELIM = (4.0, 5.5)   # 不正解を消す時刻
+T_DRUM = 5.9          # 「正解は…」でためる
 
 _fonts = {}
 def font(path, size, index=0):
@@ -96,6 +101,23 @@ def _frame(t, q, bg):
 
     # question card (y 380-900)
     cy = 640
+    if ANIM and t < 0.45:  # 冒頭：カードがドンと落ちてくる
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        _card(ImageDraw.Draw(layer, "RGBA"), q, style, cy)
+        sc = 1 + 0.1 * (1 - pop(t, 0.0, 0.45)) if t > 0 else 1.1
+        box = (int(W / 2 - 430), int(cy - 280), int(W / 2 + 430), int(cy + 280))
+        part = layer.crop(box)
+        nw, nh = int(part.width * sc), int(part.height * sc)
+        part = part.resize((nw, nh))
+        shake = int(10 * math.sin(t * 60) * max(0, 1 - t / 0.45))
+        img.paste(part, (int(W / 2 - nw / 2) + shake, int(cy - nh / 2)), part)
+        d = ImageDraw.Draw(img, "RGBA")
+    else:
+        _card(d, q, style, cy)
+    _choices_and_rest(img, d, t, q, revealed, endcard, style)
+    return img
+
+def _card(d, q, style, cy):
     d.rounded_rectangle([W / 2 - 410, cy - 260, W / 2 + 410, cy + 260], 48, fill=(255, 255, 255, 245))
     if style == "kanji":
         n = len(q["question"])
@@ -112,23 +134,49 @@ def _frame(t, q, bg):
         for ln in lines:
             text_center(d, W / 2, y, ln, f, (25, 25, 45)); y += lh
 
+def _elim_index(q):
+    wrong = [i for i in range(len(q["choices"])) if i != q["answer_index"]]
+    return q.get("eliminate_order", wrong)
+
+def _choices_and_rest(img, d, t, q, revealed, endcard, style):
     # choices
     x0, x1 = 120, W - 120
+    elim = _elim_index(q) if ANIM else []
     for i, c in enumerate(q["choices"]):
         y = 1060 + i * 170
         is_ans = i == q["answer_index"]
+        dx = 0
+        if ANIM:
+            dx = int((1 - ease_out((t - 0.08 * i) / 0.35)) * 260) if t > 0 else 260
+        gone = ANIM and i in elim and t >= T_ELIM[elim.index(i)]
+        if gone:
+            te = T_ELIM[elim.index(i)]
+            dx += int(14 * math.sin((t - te) * 50) * max(0, 1 - (t - te) / 0.35))
+        xa, xb = x0 + dx, x1 + dx
         if revealed and is_ans:
             fill, txt, lab_bg = CORRECT + (255,), WHITE, (255, 255, 255, 60)
         elif revealed:
             fill, txt, lab_bg = (60, 60, 90, 200), DIM, (255, 255, 255, 25)
         else:
             fill, txt, lab_bg = (255, 255, 255, 40), WHITE, ACCENT + (255,)
-        d.rounded_rectangle([x0, y, x1, y + 140], 70, fill=fill, outline=(255, 255, 255, 120), width=3)
-        d.ellipse([x0 + 22, y + 22, x0 + 118, y + 118], fill=lab_bg)
-        text_center(d, x0 + 70, y + 70, LABELS[i], font(FONT_BLACK, 52), (25, 25, 45) if not revealed else txt)
-        text_center(d, W / 2 + 10, y + 68, c, fit_one_line(d, c, FONT_BLACK, 64, 34, 560), txt)  # 右端の正解マル(x1-115〜)と重ならない幅
+        if gone:
+            fill, txt, lab_bg = (60, 60, 90, 200), DIM, (255, 255, 255, 25)
+        d.rounded_rectangle([xa, y, xb, y + 140], 70, fill=fill, outline=(255, 255, 255, 120), width=3)
+        d.ellipse([xa + 22, y + 22, xa + 118, y + 118], fill=lab_bg)
+        text_center(d, xa + 70, y + 70, LABELS[i], font(FONT_BLACK, 52), (25, 25, 45) if not (revealed or gone) else txt)
+        text_center(d, W / 2 + 10 + dx, y + 68, c, fit_one_line(d, c, FONT_BLACK, 64, 34, 560), txt)  # 右端の正解マル(x1-115〜)と重ならない幅
+        if gone:  # 赤い×がポンと押される
+            s3 = pop(t, T_ELIM[elim.index(i)], 0.3)
+            r = 44 * s3
+            cx, cyy = xb - 75, y + 70
+            d.line([cx - r, cyy - r, cx + r, cyy + r], fill=WRONG + (255,), width=16)
+            d.line([cx - r, cyy + r, cx + r, cyy - r], fill=WRONG + (255,), width=16)
+            d.line([xa + 140, y + 70, xb - 140, y + 70], fill=WRONG + (200,), width=6)
         if revealed and is_ans:
-            d.ellipse([x1 - 115, y + 30, x1 - 35, y + 110], outline=WHITE, width=10)
+            s3 = pop(t, T_REVEAL, 0.35) if ANIM else 1
+            r = 40 * s3
+            cx, cyy = xb - 75, y + 70
+            d.ellipse([cx - r, cyy - r, cx + r, cyy + r], outline=WHITE, width=10)
 
     # 答える前にコメントを促す
     if not revealed and not endcard:
@@ -168,7 +216,7 @@ def _frame(t, q, bg):
             for ln in ex_lines:
                 text_center(d, W / 2, y - 2, ln, f_ex, ACCENT + (int(255 * a),)); y += 54
             if extra_lines:
-                b = ease_out((t - T_REVEAL - 1.6) / 0.4)  # 由来・解説は少し後に出す
+                b = ease_out((t - T_REVEAL - (0.8 if ANIM else 1.6)) / 0.4)  # 由来・解説は少し後に出す
                 if b > 0:
                     d.line([140, y - 22, W - 140, y - 22], fill=(255, 255, 255, int(60 * b)), width=2)
                     y += 8
@@ -176,7 +224,17 @@ def _frame(t, q, bg):
                         text_center(d, W / 2, y, ln, f_extra, (200, 220, 255, int(255 * b))); y += 46
         s2 = pop(t, T_REVEAL, 0.4)
         if s2 > 0 and t < T_CTA:
-            text_center(d, W / 2, 985, "正解は…", font(FONT_BLACK, int(60 * s2) or 1), WHITE)
+            text_center(d, W / 2, 985, "正解！" if ANIM else "正解は…", font(FONT_BLACK, int((72 if ANIM else 60) * s2) or 1), CORRECT if ANIM else WHITE)
+
+    # 消去法の途中のひとこと
+    if ANIM and not revealed and t >= T_ELIM[0]:
+        if t < T_DRUM:
+            s2 = pop(t, T_ELIM[0], 0.35)
+            text_center(d, W / 2, 985, "ちがう答えを消していくと…", font(FONT_BLACK, max(1, int(56 * s2))), WHITE)
+        else:
+            s2 = pop(t, T_DRUM, 0.35)
+            dots = "…" * (1 + int((t - T_DRUM) * 3) % 3)
+            text_center(d, W / 2, 985, "正解は" + dots, font(FONT_BLACK, max(1, int(64 * s2))), ACCENT)
 
     # 答えを見せない終わり方：コメントで答えてもらう
     if endcard:
@@ -192,7 +250,6 @@ def _frame(t, q, bg):
         s2 = pop(t, T_CTA, 0.4)
         d.rounded_rectangle([60, 920, W - 60, 1040], 40, fill=ACCENT + (int(255 * min(1, s2)),))
         text_center(d, W / 2, 980, q["cta"], font(FONT_BLACK, int(58 * max(s2, 0.01))), (25, 25, 45))
-    return img
 
 # ---------- audio ----------
 SR = 44100
@@ -225,6 +282,15 @@ def make_audio(path):
     add(T_HOOK + 0.1, tone(880, 0.3, 0.25) + tone(1320, 0.3, 0.15))
     for i in range(int(round(T_COUNT1 - T_COUNT0))):  # countdown ticks
         add(T_COUNT0 + i, tone(1500, 0.08, 0.35, 40))
+    if ANIM:
+        add(0.0, tone(110, 0.35, 0.5, 9) + tone(165, 0.35, 0.3, 9))  # 冒頭のドン
+        for te in T_ELIM:  # ブー
+            tt = np.arange(int(SR * 0.3)) / SR
+            add(te, 0.25 * np.sign(np.sin(2 * np.pi * 140 * tt)) * np.exp(-6 * tt))
+        k = 0.0
+        while T_DRUM + k < T_REVEAL - 0.05:  # ドラムロール（だんだん速く）
+            add(T_DRUM + k, tone(220, 0.06, 0.25, 50))
+            k += max(0.05, 0.16 - 0.08 * k)
     for i, f in enumerate([523.3, 659.3, 784.0, 1046.5]):  # reveal chime
         add(T_REVEAL + i * 0.08, tone(f, 0.9, 0.22, 3))
     add(T_CTA, tone(988, 0.25, 0.2) + tone(1318, 0.25, 0.15))
@@ -235,16 +301,20 @@ def make_audio(path):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((out * 32767).astype(np.int16).tobytes())
 
-def set_timings(reveal):
+def set_timings(reveal, anim=False):
     global T_HOOK, T_COUNT0, T_COUNT1, T_REVEAL, T_CTA, T_LOOP, T_END
-    if reveal:   # 答えを動画内で発表する（旧形式）
+    if anim:     # 実験 E1：3秒カウント → 不正解を1つずつ消す → ためて正解（約7.3秒）→ 解説 → ループ
+        T_HOOK, T_COUNT0, T_COUNT1, T_REVEAL, T_CTA, T_LOOP, T_END = 0.0, 0.8, 3.8, 7.3, 10.3, 11.6, 12.0
+    elif reveal:   # 答えを動画内で発表する（旧形式）
         T_HOOK, T_COUNT0, T_COUNT1, T_REVEAL, T_CTA, T_LOOP, T_END = 0.0, 1.2, 4.2, 4.5, 10.5, 12.9, 13.4
     else:        # 答えは見せず、コメントで答えてもらう（標準）
         T_HOOK, T_COUNT0, T_COUNT1, T_REVEAL, T_CTA, T_LOOP, T_END = 0.0, 0.8, 5.8, 99.0, 5.8, 8.3, 8.8
 
 def main(qpath, outpath):
     q = json.loads(Path(qpath).read_text(encoding="utf-8"))
-    set_timings(q.get("reveal", True))
+    global ANIM
+    ANIM = q.get("anim") == "eliminate" and q.get("reveal", True)
+    set_timings(q.get("reveal", True), ANIM)
     wav = Path(outpath).with_suffix(".wav")
     make_audio(wav)
     bg = make_background()
