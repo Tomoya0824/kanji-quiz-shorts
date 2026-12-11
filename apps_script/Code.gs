@@ -14,7 +14,7 @@
 const OWNER = 'Tomoya0824';
 const REPO = 'kanji-quiz-shorts';
 const REPO_RAW = 'https://raw.githubusercontent.com/' + OWNER + '/' + REPO + '/main/';
-const MAX_UPLOADS_PER_DAY = 3;          // 安全のための上限（日本時間で1日あたり）
+const MAX_UPLOADS_PER_DAY = 4;          // 安全のための上限（日本時間で1日あたり。ショート3本＋日曜のまとめ動画1本）
 const STATS_INTERVAL_HOURS = 3;         // 再生数を書き込む間隔
 
 /** 時間主導トリガー（1時間ごと）で実行する本体。 */
