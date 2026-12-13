@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T07:21:40.762Z",
+  "updated": "2026-12-13T10:21:41.921Z",
   "last_error": null,
   "uploaded": {
     "002": {
@@ -426,6 +426,11 @@
       "id": "dJ81ihH-fR4",
       "date": "2026-12-13",
       "at": "2026-12-13T03:21:42.171Z"
+    },
+    "086": {
+      "id": "8Aw9d-gTz8M",
+      "date": "2026-12-13",
+      "at": "2026-12-13T10:21:41.240Z"
     }
   },
   "stats": {
@@ -810,7 +815,7 @@
       "comments": 0
     },
     "Qh3FxTB1rnA": {
-      "views": 23,
+      "views": 24,
       "likes": 1,
       "comments": 0
     },
@@ -820,38 +825,43 @@
       "comments": 0
     },
     "HowNN5Rxq3o": {
-      "views": 1180,
+      "views": 1181,
       "likes": 10,
       "comments": 0
     },
     "J7dz15Y7F2U": {
-      "views": 1474,
+      "views": 1491,
       "likes": 34,
       "comments": 0
     },
     "9dr0fcGmKeA": {
-      "views": 1256,
-      "likes": 29,
+      "views": 1267,
+      "likes": 31,
       "comments": 0
     },
     "T8-rALg5a5Q": {
-      "views": 928,
+      "views": 1094,
       "likes": 6,
       "comments": 0
     },
     "42NRdFa6q70": {
-      "views": 875,
-      "likes": 14,
+      "views": 892,
+      "likes": 18,
       "comments": 0
     },
     "Y_VrTRoh_Fg": {
-      "views": 845,
-      "likes": 5,
+      "views": 853,
+      "likes": 9,
       "comments": 0
     },
     "dJ81ihH-fR4": {
-      "views": 742,
-      "likes": 11,
+      "views": 927,
+      "likes": 14,
+      "comments": 0
+    },
+    "8Aw9d-gTz8M": {
+      "views": 0,
+      "likes": 0,
       "comments": 0
     },
     "rEfvBEAqZ4s": {
@@ -1264,7 +1274,7 @@
         "subscribersGained": 1
       },
       "-q4lhQb7IF4": {
-        "views": 1055,
+        "views": 1054,
         "averageViewDuration": 9,
         "averageViewPercentage": 65.25,
         "likes": 2,
@@ -1280,7 +1290,7 @@
         "subscribersGained": 1
       },
       "2kSTmJZLm1M": {
-        "views": 1154,
+        "views": 1146,
         "averageViewDuration": 9,
         "averageViewPercentage": 69.56,
         "likes": 8,
@@ -1448,7 +1458,7 @@
         "subscribersGained": 0
       },
       "pj03b5-2kw8": {
-        "views": 1090,
+        "views": 1088,
         "averageViewDuration": 9,
         "averageViewPercentage": 69.02,
         "likes": 2,
