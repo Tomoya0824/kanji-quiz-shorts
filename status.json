@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T10:21:42.219Z",
+  "updated": "2026-12-18T14:21:41.788Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -510,14 +510,14 @@
   },
   "stats": {
     "PaI4bbxUcSs": {
-      "views": 972,
-      "likes": 49,
+      "views": 1218,
+      "likes": 105,
       "comments": 1
     },
     "8kmDGsDKJiw": {
-      "views": 0,
-      "likes": 0,
-      "comments": 0
+      "views": 710,
+      "likes": 23,
+      "comments": 1
     },
     "DA_ECTRFIgQ": {
       "views": 1334,
@@ -710,7 +710,7 @@
       "comments": 0
     },
     "A4R7dpcCc0g": {
-      "views": 1027,
+      "views": 1028,
       "likes": 8,
       "comments": 0
     },
@@ -750,7 +750,7 @@
       "comments": 0
     },
     "I-gpV957AJI": {
-      "views": 1089,
+      "views": 1090,
       "likes": 11,
       "comments": 0
     },
@@ -780,7 +780,7 @@
       "comments": 0
     },
     "2PzacVxCuU0": {
-      "views": 1009,
+      "views": 1010,
       "likes": 4,
       "comments": 0
     },
@@ -900,7 +900,7 @@
       "comments": 0
     },
     "Qh3FxTB1rnA": {
-      "views": 26,
+      "views": 27,
       "likes": 1,
       "comments": 0
     },
@@ -920,7 +920,7 @@
       "comments": 0
     },
     "9dr0fcGmKeA": {
-      "views": 1430,
+      "views": 1432,
       "likes": 42,
       "comments": 0
     },
@@ -940,7 +940,7 @@
       "comments": 0
     },
     "dJ81ihH-fR4": {
-      "views": 1117,
+      "views": 1119,
       "likes": 21,
       "comments": 0
     },
@@ -950,7 +950,7 @@
       "comments": 0
     },
     "5ucrTSThm_4": {
-      "views": 1313,
+      "views": 1314,
       "likes": 58,
       "comments": 0
     },
@@ -960,7 +960,7 @@
       "comments": 0
     },
     "1YMMNSdLPxs": {
-      "views": 1024,
+      "views": 1025,
       "likes": 4,
       "comments": 1
     },
@@ -970,48 +970,48 @@
       "comments": 0
     },
     "Z8i2zLwkEuc": {
-      "views": 1075,
+      "views": 1078,
       "likes": 2,
       "comments": 0
     },
     "gHqJ4O9koh8": {
-      "views": 1023,
+      "views": 1025,
       "likes": 12,
       "comments": 0
     },
     "MVN5qzUULJs": {
-      "views": 3502,
-      "likes": 370,
+      "views": 3564,
+      "likes": 378,
       "comments": 3
     },
     "kfvkKaF6zEA": {
-      "views": 1059,
+      "views": 1060,
       "likes": 11,
       "comments": 0
     },
     "hHXTZXw99nE": {
-      "views": 1188,
-      "likes": 58,
+      "views": 1230,
+      "likes": 61,
       "comments": 0
     },
     "j8IFIvWwCfQ": {
-      "views": 1470,
-      "likes": 85,
+      "views": 1520,
+      "likes": 89,
       "comments": 0
     },
     "TyMDuE3Svow": {
-      "views": 1473,
-      "likes": 91,
+      "views": 1551,
+      "likes": 99,
       "comments": 0
     },
     "E3NwhkmIbaU": {
-      "views": 1310,
-      "likes": 56,
+      "views": 1444,
+      "likes": 73,
       "comments": 0
     },
     "aryo7aTViYM": {
-      "views": 1050,
-      "likes": 40,
+      "views": 1123,
+      "likes": 47,
       "comments": 1
     },
     "rEfvBEAqZ4s": {
@@ -1458,7 +1458,7 @@
       "5ucrTSThm_4": {
         "views": 1248,
         "averageViewDuration": 10,
-        "averageViewPercentage": 82.78,
+        "averageViewPercentage": 82.77,
         "likes": 41,
         "shares": 0,
         "subscribersGained": 0
@@ -1466,7 +1466,7 @@
       "6BYORCAk8oo": {
         "views": 1127,
         "averageViewDuration": 10,
-        "averageViewPercentage": 76.97,
+        "averageViewPercentage": 76.69,
         "likes": 15,
         "shares": 1,
         "subscribersGained": 1
@@ -1610,7 +1610,7 @@
       "Y_VrTRoh_Fg": {
         "views": 1040,
         "averageViewDuration": 9,
-        "averageViewPercentage": 71.3,
+        "averageViewPercentage": 71.36,
         "likes": 13,
         "shares": 0,
         "subscribersGained": 1
@@ -1658,7 +1658,7 @@
       "dJ81ihH-fR4": {
         "views": 1117,
         "averageViewDuration": 11,
-        "averageViewPercentage": 91.47,
+        "averageViewPercentage": 91.46,
         "likes": 21,
         "shares": 0,
         "subscribersGained": 0
