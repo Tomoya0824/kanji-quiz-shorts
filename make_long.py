@@ -53,7 +53,7 @@ def outro_frame(t, comp, bg):
     text_center(d, W / 2, 150, "おつかれさまでした！", font(FONT_BLACK, max(1, int(96 * a))), ACCENT)
     b = ease_out((t - 0.8) / 0.4)
     if b > 0:
-        text_center(d, W / 2, 280, f"全{len(comp['quizzes'])}問、何問読めましたか？", font(FONT_BLACK, 66), (255, 255, 255, int(255 * b)))
+        text_center(d, W / 2, 280, comp.get("outro_question", f"全{len(comp['quizzes'])}問、何問読めましたか？"), font(FONT_BLACK, 66), (255, 255, 255, int(255 * b)))
         y = 360
         for i, (rng, label) in enumerate(comp["ranks"]):
             c = ease_out((t - 1.4 - i * 0.4) / 0.4)
