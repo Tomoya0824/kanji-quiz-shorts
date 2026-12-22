@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T02:21:41.278Z",
+  "updated": "2026-12-22T03:21:42.596Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -61,6 +61,11 @@
       "id": "MVWfI4o4-RQ",
       "date": "2026-12-22",
       "at": "2026-12-21T22:21:41.763Z"
+    },
+    "112": {
+      "id": "u7qKGOpd8V8",
+      "date": "2026-12-22",
+      "at": "2026-12-22T03:21:41.834Z"
     },
     "002": {
       "id": "DA_ECTRFIgQ",
@@ -620,8 +625,13 @@
       "comments": 0
     },
     "MVWfI4o4-RQ": {
-      "views": 701,
-      "likes": 35,
+      "views": 815,
+      "likes": 39,
+      "comments": 0
+    },
+    "u7qKGOpd8V8": {
+      "views": 0,
+      "likes": 0,
       "comments": 0
     },
     "DA_ECTRFIgQ": {
@@ -1165,14 +1175,6 @@
         "shares": 0,
         "subscribersGained": 0
       },
-      "4y-NR582wUE": {
-        "views": 1412,
-        "averageViewDuration": 17,
-        "averageViewPercentage": 126.46,
-        "likes": 84,
-        "shares": 0,
-        "subscribersGained": 3
-      },
       "5QDVOrae2TI": {
         "views": 1324,
         "averageViewDuration": 10,
@@ -1541,6 +1543,14 @@
         "shares": 0,
         "subscribersGained": 0
       },
+      "4y-NR582wUE": {
+        "views": 1412,
+        "averageViewDuration": 17,
+        "averageViewPercentage": 126.46,
+        "likes": 84,
+        "shares": 0,
+        "subscribersGained": 3
+      },
       "5ucrTSThm_4": {
         "views": 1315,
         "averageViewDuration": 10,
@@ -1548,14 +1558,6 @@
         "likes": 58,
         "shares": 0,
         "subscribersGained": 0
-      },
-      "6BYORCAk8oo": {
-        "views": 1140,
-        "averageViewDuration": 10,
-        "averageViewPercentage": 76.76,
-        "likes": 16,
-        "shares": 1,
-        "subscribersGained": 1
       },
       "8Aw9d-gTz8M": {
         "views": 1068,
@@ -1900,6 +1902,14 @@
         "likes": 4,
         "shares": 0,
         "subscribersGained": 0
+      },
+      "6BYORCAk8oo": {
+        "views": 1140,
+        "averageViewDuration": 10,
+        "averageViewPercentage": 76.76,
+        "likes": 16,
+        "shares": 1,
+        "subscribersGained": 1
       },
       "E3NwhkmIbaU": {
         "views": 2213,
