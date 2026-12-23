@@ -68,6 +68,7 @@
 | `hook_type` | hook の型を短く（分析用） |
 | `title` / `description` / `tags` | 投稿用。title 100字以内で `#shorts` を含め、**答えは入れない**。description に答え・解説・出典 |
 | `anim` / `eliminate_order` | `"eliminate"` 固定／不正解を消す順（例 `[2, 0]`）。全動画必須 |
+| `ending` | 実験 E3 中（12-24〜）：**`kanji` 型で番号が奇数のときだけ** `"loop"`（フォロー誘導の帯なし・約11.0秒）。偶数と text 型は書かない |
 | `youtube_id` | 投稿後に書き込む |
 
 ---

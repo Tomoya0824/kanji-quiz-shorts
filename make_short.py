@@ -24,6 +24,8 @@ WRONG = (235, 70, 80)
 ANIM = False
 T_ELIM = (4.0, 5.5)   # 不正解を消す時刻
 T_DRUM = 5.9          # 「正解は…」でためる
+# 実験 E3（experiments.md）：q["ending"] == "loop" のとき、フォロー誘導の帯を出さずに約11.0秒で冒頭へつなぐ
+ENDING = None
 
 _fonts = {}
 def font(path, size, index=0):
@@ -303,7 +305,9 @@ def make_audio(path):
 
 def set_timings(reveal, anim=False):
     global T_HOOK, T_COUNT0, T_COUNT1, T_REVEAL, T_CTA, T_LOOP, T_END
-    if anim:     # 実験 E1：3秒カウント → 不正解を1つずつ消す → ためて正解（約7.3秒）→ 解説 → ループ
+    if anim and ENDING == "loop":   # 実験 E3：フォロー誘導の帯なし・解説を読み終えたらすぐ冒頭へ
+        T_HOOK, T_COUNT0, T_COUNT1, T_REVEAL, T_CTA, T_LOOP, T_END = 0.0, 0.8, 3.8, 7.3, 99.0, 10.6, 11.0
+    elif anim:     # 実験 E1：3秒カウント → 不正解を1つずつ消す → ためて正解（約7.3秒）→ 解説 → ループ
         T_HOOK, T_COUNT0, T_COUNT1, T_REVEAL, T_CTA, T_LOOP, T_END = 0.0, 0.8, 3.8, 7.3, 10.3, 11.6, 12.0
     elif reveal:   # 答えを動画内で発表する（旧形式）
         T_HOOK, T_COUNT0, T_COUNT1, T_REVEAL, T_CTA, T_LOOP, T_END = 0.0, 1.2, 4.2, 4.5, 10.5, 12.9, 13.4
@@ -330,8 +334,9 @@ def cover_path(outpath):
 
 def main(qpath, outpath):
     q = json.loads(Path(qpath).read_text(encoding="utf-8"))
-    global ANIM
+    global ANIM, ENDING
     ANIM = q.get("anim") == "eliminate" and q.get("reveal", True)
+    ENDING = q.get("ending")
     set_timings(q.get("reveal", True), ANIM)
     wav = Path(outpath).with_suffix(".wav")
     make_audio(wav)
