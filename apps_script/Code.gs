@@ -16,8 +16,12 @@ const REPO = 'kanji-quiz-shorts';
 const REPO_RAW = 'https://raw.githubusercontent.com/' + OWNER + '/' + REPO + '/main/';
 const MAX_UPLOADS_PER_DAY = 4;          // 安全のための上限（日本時間で1日あたり。ショート3本＋日曜のまとめ動画1本）
 const STATS_INTERVAL_HOURS = 3;         // 再生数を書き込む間隔
-const SCRIPT_VERSION = '2026-12-24b';   // Claude が「貼り替え済みか」を status.json で確かめるための目印
-const THUMBS_PER_RUN = 2;               // 1回の実行で表紙を設定する本数（API の1日の上限に収めるため）
+const SCRIPT_VERSION = '2026-12-24c';   // Claude が「貼り替え済みか」を status.json で確かめるための目印
+const THUMBS_PER_RUN = 2;
+const REPLY_MAX_PER_DAY = 20;           // コメントへの自動返信の1日の上限（API の1日の上限に収めるため）
+const REPLY_DAYS = 7;                   // 公開から何日以内の動画のコメントに返信するか
+const REPLY_CORRECT = '正解です！🎉 よく知っていましたね。また明日も挑戦してね！';
+const REPLY_WRONG = 'おしい！🙌 正解は動画の最後でチェックしてね。また明日も挑戦してね！';               // 1回の実行で表紙を設定する本数（API の1日の上限に収めるため）
 
 /** 時間主導トリガー（1時間ごと）で実行する本体。 */
 function uploadNext() {
@@ -70,6 +74,12 @@ function uploadNext() {
   } catch (e) {
     props.setProperty('thumbs_error', new Date().toISOString() + ' ' + String(e).slice(0, 300));
     changed = true;
+  }
+  try {
+    if (replyComments_()) changed = true;   // 答えのコメントに「正解です！」などと返信する
+  } catch (e) {
+    props.setProperty('reply_error', new Date().toISOString() + ' ' + String(e).slice(0, 300));
+    changed = true;
   } finally {
     lock.releaseLock();
   }
@@ -113,6 +123,8 @@ function pushStatus() {
     thumbs: JSON.parse(props.getProperty('thumbs') || '{}'),
     thumbs_error: props.getProperty('thumbs_error') || null,
     channel: fetchChannel_(),
+    replies: JSON.parse(props.getProperty('replies_log') || '[]').slice(-30),
+    reply_error: props.getProperty('reply_error') || null,
     script_version: SCRIPT_VERSION,
   };
   githubPut_('status.json', JSON.stringify(status, null, 2), 'Apps Script: 投稿結果と再生数を更新');
@@ -242,6 +254,105 @@ function testThumbnails() {
   Logger.log(setThumbnails_());
   Logger.log(PropertiesService.getScriptProperties().getProperty('thumbs'));
   Logger.log(PropertiesService.getScriptProperties().getProperty('thumbs_error'));
+  pushStatus();
+}
+
+/**
+ * 公開から REPLY_DAYS 日以内のショートに付いた新しいコメントを読み、答えが書かれていれば返信する。
+ * 正解だけを含む → REPLY_CORRECT、ほかの選択肢だけを含む → REPLY_WRONG（答えは書かない）、
+ * どちらとも言えない・長い感想など → 返信しない。1コメントに1回だけ。結果は status.json の replies に出る。
+ */
+function replyComments_() {
+  const props = PropertiesService.getScriptProperties();
+  const blockedUntil = Number(props.getProperty('reply_blocked_until') || 0);
+  if (Date.now() < blockedUntil) return false;
+  const today = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd');
+  const day = JSON.parse(props.getProperty('reply_day') || '{}');
+  let count = day.date === today ? day.count : 0;
+  if (count >= REPLY_MAX_PER_DAY) return false;
+
+  let myId = props.getProperty('my_channel_id');
+  if (!myId) { myId = YouTube.Channels.list('id', { mine: true }).items[0].id; props.setProperty('my_channel_id', myId); }
+  const seen = JSON.parse(props.getProperty('reply_seen') || '{}');   // コメントID → 処理した時刻
+  const log = JSON.parse(props.getProperty('replies_log') || '[]');
+  const uploaded = JSON.parse(props.getProperty('uploaded') || '{}');
+  const since = Date.now() - REPLY_DAYS * 24 * 3600 * 1000;
+  let changed = false;
+
+  const targets = Object.keys(uploaded).filter(n => !n.startsWith('L') && uploaded[n].at && Date.parse(uploaded[n].at) > since);
+  for (const n of targets) {
+    if (count >= REPLY_MAX_PER_DAY) break;
+    let threads;
+    try {
+      threads = YouTube.CommentThreads.list('snippet', { videoId: uploaded[n].id, maxResults: 50, order: 'time', textFormat: 'plainText' }).items || [];
+    } catch (e) { continue; }   // コメントが無効な動画など
+    const fresh = threads.filter(th => !seen[th.id]);
+    if (!fresh.length) continue;
+    let quiz;
+    try { quiz = fetchJson_(REPO_RAW + 'quizzes/' + n + '.json'); } catch (e) { continue; }
+    for (const th of fresh) {
+      seen[th.id] = Date.now(); changed = true;
+      const top = th.snippet.topLevelComment.snippet;
+      if (top.authorChannelId && top.authorChannelId.value === myId) continue;   // 自分のコメント
+      if (th.snippet.totalReplyCount > 0) continue;                               // すでに返信がある
+      const verdict = judgeAnswer_(top.textDisplay || top.textOriginal || '', quiz);
+      if (!verdict) continue;
+      if (count >= REPLY_MAX_PER_DAY) break;
+      try {
+        YouTube.Comments.insert({ snippet: { parentId: th.id, textOriginal: verdict === 'correct' ? REPLY_CORRECT : REPLY_WRONG } }, 'snippet');
+        count++;
+        log.push({ nnn: n, at: new Date().toISOString(), comment: String(top.textDisplay || '').slice(0, 40), verdict: verdict });
+        props.deleteProperty('reply_error');
+      } catch (e) {
+        const msg = String(e);
+        props.setProperty('reply_error', new Date().toISOString() + ' ' + n + ' ' + msg.slice(0, 300));
+        if (/forbidden|permission|insufficient|scope|403/i.test(msg)) {
+          props.setProperty('reply_blocked_until', String(Date.now() + 24 * 3600 * 1000));
+          delete seen[th.id];   // 権限を直したら返信できるように、未処理に戻す
+          break;
+        }
+      }
+    }
+  }
+  // 古い記録を捨てる（14日）
+  const cut = Date.now() - 14 * 24 * 3600 * 1000;
+  Object.keys(seen).forEach(k => { if (seen[k] < cut) delete seen[k]; });
+  props.setProperty('reply_seen', JSON.stringify(seen));
+  props.setProperty('replies_log', JSON.stringify(log.slice(-100)));
+  props.setProperty('reply_day', JSON.stringify({ date: today, count: count }));
+  return changed;
+}
+
+/** コメントが正解か。'correct' / 'wrong' / null（判定しない）を返す。 */
+function judgeAnswer_(text, quiz) {
+  const norm = s => String(s).normalize('NFKC').toUpperCase()
+    .replace(/[\u30A1-\u30F6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60))   // カタカナ→ひらがな
+    .replace(/[\s、。，．,.!！?？「」『』（）()〜~ー\-・:：;；'"’”👍🎉✨]/g, '');
+  const t = norm(text);
+  if (!t || t.length > 15) return null;   // 長い感想などは判定しない
+  const labels = ['A', 'B', 'C'];
+  const q = String(quiz.question || '').replace(/\n/g, '');
+  const hasLetter = L => new RegExp('(^|[^A-Z])' + L + '([^A-Z]|$)').test(t);
+  const hit = i => {
+    const c = norm(quiz.choices[i]);
+    if (c && t.indexOf(c) >= 0) return true;
+    if (q.indexOf('□') >= 0) { const full = norm(q.split('□').join(quiz.choices[i])); if (full && t.indexOf(full) >= 0) return true; }
+    return hasLetter(labels[i]);
+  };
+  const ai = quiz.answer_index;
+  const right = hit(ai);
+  const wrong = quiz.choices.some((c, i) => i !== ai && hit(i));
+  if (right && !wrong) return 'correct';
+  if (wrong && !right) return 'wrong';
+  return null;
+}
+
+/** 動作確認用：手動で実行するとコメントへの返信を1回だけ試す（結果は実行ログと status.json に出る）。 */
+function testReplies() {
+  PropertiesService.getScriptProperties().deleteProperty('reply_blocked_until');
+  Logger.log(replyComments_());
+  Logger.log(PropertiesService.getScriptProperties().getProperty('replies_log'));
+  Logger.log(PropertiesService.getScriptProperties().getProperty('reply_error'));
   pushStatus();
 }
 
