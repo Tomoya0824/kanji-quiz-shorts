@@ -40,6 +40,8 @@ YouTube への投稿は Google Apps Script（`apps_script/Code.gs`）が1時間�
   - `last_error` があれば内容を `log.md` に書き、報告にも含める（投稿が止まっている可能性）。
   - `updated` が12時間以上前なら「Apps Script が止まっている可能性」として報告する。
   - `queue.json` の items のうち、作成から6時間以上たっても `uploaded` に無いものがあれば報告する。
+- **表紙（答えの出ない一覧画像）の確認（2026-12-24 追加）**：`status.json` に `script_version` と `thumbs` が無ければ、Apps Script が古い版のままで表紙設定が動いていない。毎回の報告の先頭に「Code.gs の貼り替えが必要」と書く（12-11〜12-23 はこれを見落として「thumbs_error なし」と報告していた）。`thumbs` に `error` の付いた番号があれば報告する。
+- `channel`（登録者数・総再生数・動画数）があれば、夕方の枠で `growth.csv` に `日付,登録者数,総再生数,動画数` を1日1行追記する（同じ日付は追記しない）。
 - `stats` を `stats.csv` に `取得日時,NNN,youtube_id,経過時間h,views,likes,comments` で追記（同じ取得日時の重複は追記しない）。
 - `analytics.videos` があれば `retention.csv` に `取得日,NNN,youtube_id,views,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained` で追記（同じ取得日の重複は追記しない。ファイルが無ければ見出し行から作る）。`analytics.error` は報告に1行入れるだけでよい（投稿は止まらない）。
 - 夕方の分析では、`retention.csv` の平均視聴率（％）もジャンル・型ごとに比べる。**ショートでは平均視聴率（ループ込みで100%超もあり得る）が初期配信の続き方を最も左右する**ので、いいね率と並ぶ主指標にする。
@@ -62,6 +64,14 @@ YouTube への投稿は Google Apps Script（`apps_script/Code.gs`）が1時間�
   - 実施中の実験が無くなったら、`insights.md` の「次に試すこと」から1つ選んで新しい実験を始める（**同時に変える変数は1つだけ**。ジャンル配分は genre_plan の週次見直しで別に回す）。
   - 翌日分の下書きは、実施中の実験の条件に合わせて作る。
 - 小さなサンプルで決めつけない：各群おおむね6本以上、または差が明らか（72h再生で±30%以上）なときに判定する。足りなければ期間を延ばす。
+
+## 3c. 毎回ひとつ改善点を見つけて更新する（2026-12-24 オーナー指示「常に動画が良くなるために毎日改善点を見つけて更新して欲しい」）
+- **毎回（朝・昼・夕）**、数字・フレーム確認・過去の動画との比較から、改善点を**最低1つ**見つけ、`experiments.md` の「改善メモ」に `日付 枠：気づき → 対応` を1行書く。
+- 対応の決め方：
+  - 文言・確認手順・題材選びのルールなど、**動画の作りを変えない小さな改善**は、その回で `GENRES.md`・`RUN.md` に反映してよい。
+  - 演出・長さ・型など**再生数に影響する変更**は、実験（3b）として1つずつ試す。実施中の実験と同時に別の変数を変えない。
+- その回の報告（と夕方の通知）に「今回の改善点」を1行入れる。
+- オーナーからしか得られない情報（Studio の画面など）が必要になったら、通知で具体的に頼む。
 
 ## 4. 今回のジャンルを決めて出題を作る（`quizzes/NNN.json`）
 - `genre_plan.md` に従って category を決める。
@@ -94,7 +104,7 @@ python3 make_short.py quizzes/NNN.json videos/NNN.mp4
 - **`queue.json` に未投稿が3本以上たまっていたら、新しく積まずに終了**し、Apps Script の停止として報告する。
 
 ## 8. 収益化への進捗レポート（日曜の夕方の枠のみ）
-- Zapier の YouTube `youtube_make_api_get_request`（action `_zap_raw_request`）で
+- `status.json` の `channel`（Apps Script が毎回取得）を使う。無いときだけ、Zapier の YouTube `youtube_make_api_get_request`（action `_zap_raw_request`）で
   `GET https://www.googleapis.com/youtube/v3/channels`、querystring `part=statistics`、`mine=true` を**週1回だけ**呼ぶ（Zapier 無料枠：月約8タスクで収まる）。
 - `growth.csv` に `日付,登録者数,総再生数,動画数` を追記。
 - `stats.csv` から「直近90日に投稿した動画の再生数合計」（≒直近90日のShorts再生数の目安）を出す。

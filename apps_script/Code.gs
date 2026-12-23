@@ -16,6 +16,7 @@ const REPO = 'kanji-quiz-shorts';
 const REPO_RAW = 'https://raw.githubusercontent.com/' + OWNER + '/' + REPO + '/main/';
 const MAX_UPLOADS_PER_DAY = 4;          // 安全のための上限（日本時間で1日あたり。ショート3本＋日曜のまとめ動画1本）
 const STATS_INTERVAL_HOURS = 3;         // 再生数を書き込む間隔
+const SCRIPT_VERSION = '2026-12-24';   // Claude が「貼り替え済みか」を status.json で確かめるための目印
 const THUMBS_PER_RUN = 2;               // 1回の実行で表紙を設定する本数（API の1日の上限に収めるため）
 
 /** 時間主導トリガー（1時間ごと）で実行する本体。 */
@@ -111,9 +112,21 @@ function pushStatus() {
     analytics: fetchAnalytics_(ids),
     thumbs: JSON.parse(props.getProperty('thumbs') || '{}'),
     thumbs_error: props.getProperty('thumbs_error') || null,
+    channel: fetchChannel_(),
+    script_version: SCRIPT_VERSION,
   };
   githubPut_('status.json', JSON.stringify(status, null, 2), 'Apps Script: 投稿結果と再生数を更新');
   props.setProperty('last_status_push', String(Date.now()));
+}
+
+/** チャンネル全体の登録者数・総再生数・動画数（1ユニット）。失敗しても投稿は止めない。 */
+function fetchChannel_() {
+  try {
+    const s = YouTube.Channels.list('statistics', { mine: true }).items[0].statistics;
+    return { subscribers: Number(s.subscriberCount || 0), views: Number(s.viewCount || 0), videos: Number(s.videoCount || 0) };
+  } catch (e) {
+    return { error: String(e).slice(0, 200) };
+  }
 }
 
 /** 最初に1回だけ手動で実行：1時間ごとのトリガーを作る（作り直しても安全）。 */
