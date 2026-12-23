@@ -218,6 +218,28 @@ def chapters(comp, qs):
     return "\n".join(lines)
 
 
+def make_cover(comp, qs, outpath):
+    """一覧に出す表紙（16:9・1280x720）。タイトルと、出題する問題を3つ（答えは出さない）並べる。"""
+    bg = make_background()
+    img = bg.copy(); d = ImageDraw.Draw(img, "RGBA")
+    text_center(d, W / 2, 95, comp["series"], font(FONT_BOLD, 52), (255, 255, 255, 200))
+    d.rounded_rectangle([170, 160, W - 170, 470], 60, fill=(255, 255, 255, 250))
+    tf = fit_one_line(d, comp["title_card"], SERIF, 190, 90, W - 440)
+    text_center(d, W / 2, 315, comp["title_card"], tf, DARK)
+    text_center(d, W / 2, 570, comp["subtitle"], font(FONT_BLACK, 110), ACCENT)
+    samples = [q["question"].replace("\n", "") for q in qs[:3]]
+    cw, gap = 480, 60
+    x0 = (W - (cw * 3 + gap * 2)) / 2
+    for i, s in enumerate(samples):
+        x = x0 + i * (cw + gap)
+        d.rounded_rectangle([x, 690, x + cw, 900], 36, fill=(255, 255, 255, 40), outline=(255, 255, 255, 120), width=4)
+        f = fit_one_line(d, s, SERIF, 110, 50, cw - 60)
+        text_center(d, x + cw / 2, 795, s, f, WHITE)
+    text_center(d, W / 2, 990, "全問わかったら天才！", font(FONT_BLACK, 64), WHITE)
+    img.convert("RGB").resize((1280, 720), Image.LANCZOS).save(outpath, "JPEG", quality=90)
+    print("cover", outpath)
+
+
 def main(cpath, outpath):
     comp = json.loads(Path(cpath).read_text(encoding="utf-8"))
     qs = [json.loads(Path(f"quizzes/{n}.json").read_text(encoding="utf-8")) for n in comp["quizzes"]]
@@ -243,7 +265,12 @@ def main(cpath, outpath):
     wav.unlink()
     print("done", outpath, f"{total:.1f}s")
     print(chapters(comp, qs))
+    make_cover(comp, qs, str(Path(outpath).with_name(Path(outpath).stem + "_cover.jpg")))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    if sys.argv[1] == "--cover":   # 表紙だけ作る：python3 make_long.py --cover compilations/L001.json videos/L001_cover.jpg
+        c = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+        make_cover(c, [json.loads(Path(f"quizzes/{n}.json").read_text(encoding="utf-8")) for n in c["quizzes"]], sys.argv[3])
+    else:
+        main(sys.argv[1], sys.argv[2])

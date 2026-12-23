@@ -120,6 +120,7 @@ python3 make_short.py quizzes/NNN.json videos/NNN.mp4
 - テーマは**検索されやすい1テーマ**でまとめる。優先順：難読漢字（食べ物・魚へん・野菜など）→ 四字熟語の正しい字 → 誤用（`kanji` 型）。なぞなぞ・雑学は後回し。同じ問題は別のまとめ動画で使い回さない（`compilations/*.json` で確認）。20問たまらないテーマは作らない（その週は休み、`log.md` に書く）。
 - 設定ファイル `compilations/LNNN.json`（`series`・`title_card`・`subtitle`・`rule`・`ranks`・`cta`・`quizzes`）を作り、
   `python3 make_long.py compilations/LNNN.json videos/LNNN.mp4`（約10分かかるのでバックグラウンドで実行）。
+- 表紙：`make_long.py` が `videos/LNNN_cover.jpg`（16:9。タイトル＋問題3つ、答えなし）も作る。目視して動画と一緒にコミットする（Apps Script が投稿後に表紙に設定。2026-12-24 オーナー依頼）。
 - 確認：オープニング・数問の出題/正解画面・結果発表のフレームを目視。動画は 50MB 未満（Apps Script の取得上限）。
 - `queue.json` に `nnn: "LNNN"` で積む。title は「【難読漢字】テーマ 全20問｜…」形式で答えを入れない。description に `make_long.py` が出力するチャプター（0:00〜）を入れる。tags にテーマ語。
 - `log.md` に `日付 夕 LNNN まとめ テーマ (待機中)`。分析ではショートと分けて、再生数・平均視聴時間・登録者の増加を見る（4週で継続を判断）。

@@ -16,7 +16,7 @@ const REPO = 'kanji-quiz-shorts';
 const REPO_RAW = 'https://raw.githubusercontent.com/' + OWNER + '/' + REPO + '/main/';
 const MAX_UPLOADS_PER_DAY = 4;          // 安全のための上限（日本時間で1日あたり。ショート3本＋日曜のまとめ動画1本）
 const STATS_INTERVAL_HOURS = 3;         // 再生数を書き込む間隔
-const SCRIPT_VERSION = '2026-12-24';   // Claude が「貼り替え済みか」を status.json で確かめるための目印
+const SCRIPT_VERSION = '2026-12-24b';   // Claude が「貼り替え済みか」を status.json で確かめるための目印
 const THUMBS_PER_RUN = 2;               // 1回の実行で表紙を設定する本数（API の1日の上限に収めるため）
 
 /** 時間主導トリガー（1時間ごと）で実行する本体。 */
@@ -204,7 +204,7 @@ function setThumbnails_() {
   const uploaded = JSON.parse(props.getProperty('uploaded') || '{}');
   const thumbs = JSON.parse(props.getProperty('thumbs') || '{}');
   const todo = Object.keys(uploaded)
-    .filter(n => !thumbs[n] && !n.startsWith('L'))
+    .filter(n => !thumbs[n])   // ショートもまとめ動画（LNNN）も
     .sort((a, b) => b.localeCompare(a))   // 新しい動画から
     .slice(0, THUMBS_PER_RUN);
   let changed = false;
