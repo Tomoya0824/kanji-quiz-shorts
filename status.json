@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T01:21:49.130Z",
+  "updated": "2026-12-24T02:21:54.599Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -640,27 +640,27 @@
       "comments": 0
     },
     "5B6m3tqYa5w": {
-      "views": 1927,
+      "views": 1928,
       "likes": 173,
       "comments": 0
     },
     "e00_cb-Bjto": {
-      "views": 1163,
+      "views": 1167,
       "likes": 14,
       "comments": 0
     },
     "MVWfI4o4-RQ": {
-      "views": 2305,
-      "likes": 242,
+      "views": 2302,
+      "likes": 241,
       "comments": 6
     },
     "u7qKGOpd8V8": {
-      "views": 2017,
-      "likes": 176,
+      "views": 2021,
+      "likes": 177,
       "comments": 0
     },
     "AGBg66U3ivU": {
-      "views": 1431,
+      "views": 1433,
       "likes": 146,
       "comments": 0
     },
@@ -670,18 +670,18 @@
       "comments": 0
     },
     "hccosZ4q44I": {
-      "views": 1753,
-      "likes": 224,
-      "comments": 4
+      "views": 1788,
+      "likes": 236,
+      "comments": 6
     },
     "bVn6_ehEEY8": {
-      "views": 1181,
-      "likes": 45,
+      "views": 1211,
+      "likes": 51,
       "comments": 0
     },
     "EzHahvko_8I": {
-      "views": 699,
-      "likes": 4,
+      "views": 701,
+      "likes": 7,
       "comments": 0
     },
     "DA_ECTRFIgQ": {
@@ -2176,6 +2176,12 @@
     },
     "097": {
       "at": "2026-12-24T01:21:45.683Z"
+    },
+    "096": {
+      "at": "2026-12-24T02:21:44.904Z"
+    },
+    "095": {
+      "at": "2026-12-24T02:21:48.182Z"
     }
   },
   "thumbs_error": null,
@@ -2267,6 +2273,12 @@
       "nnn": "115",
       "at": "2026-12-23T23:21:48.458Z",
       "comment": "Aの髪✨",
+      "verdict": "correct"
+    },
+    {
+      "nnn": "115",
+      "at": "2026-12-24T02:21:51.598Z",
+      "comment": "髪",
       "verdict": "correct"
     }
   ],
