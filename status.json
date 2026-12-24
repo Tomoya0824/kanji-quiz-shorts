@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T22:21:48.529Z",
+  "updated": "2026-12-24T23:21:53.619Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -655,8 +655,8 @@
       "comments": 0
     },
     "5B6m3tqYa5w": {
-      "views": 1968,
-      "likes": 182,
+      "views": 1969,
+      "likes": 183,
       "comments": 0
     },
     "e00_cb-Bjto": {
@@ -665,7 +665,7 @@
       "comments": 0
     },
     "MVWfI4o4-RQ": {
-      "views": 2385,
+      "views": 2387,
       "likes": 250,
       "comments": 6
     },
@@ -675,8 +675,8 @@
       "comments": 0
     },
     "AGBg66U3ivU": {
-      "views": 1563,
-      "likes": 180,
+      "views": 1564,
+      "likes": 181,
       "comments": 0
     },
     "nbquhYq4hE0": {
@@ -685,32 +685,32 @@
       "comments": 0
     },
     "hccosZ4q44I": {
-      "views": 2561,
-      "likes": 394,
+      "views": 2567,
+      "likes": 396,
       "comments": 8
     },
     "bVn6_ehEEY8": {
-      "views": 1544,
-      "likes": 118,
+      "views": 1548,
+      "likes": 119,
       "comments": 2
     },
     "EzHahvko_8I": {
-      "views": 1220,
+      "views": 1233,
       "likes": 37,
       "comments": 0
     },
     "ZZ7PFCYnI5Q": {
-      "views": 51,
-      "likes": 12,
+      "views": 55,
+      "likes": 13,
       "comments": 0
     },
     "3S-Es_p6iPw": {
-      "views": 1129,
-      "likes": 46,
+      "views": 1143,
+      "likes": 50,
       "comments": 0
     },
     "mAatgvI293o": {
-      "views": 0,
+      "views": 2,
       "likes": 0,
       "comments": 0
     },
@@ -2222,6 +2222,9 @@
     "119": {
       "at": "2026-12-24T11:21:43.227Z"
     },
+    "120": {
+      "at": "2026-12-24T23:21:44.574Z"
+    },
     "L002": {
       "at": "2026-12-23T17:21:43.571Z"
     },
@@ -2347,13 +2350,16 @@
     },
     "060": {
       "at": "2026-12-24T22:21:44.293Z"
+    },
+    "059": {
+      "at": "2026-12-24T23:21:48.052Z"
     }
   },
   "thumbs_error": null,
   "channel": {
     "subscribers": 99,
     "views": 141799,
-    "videos": 121
+    "videos": 122
   },
   "replies": [
     {
