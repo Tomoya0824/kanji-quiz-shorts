@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T02:21:49.901Z",
+  "updated": "2026-12-25T03:21:48.277Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -670,7 +670,7 @@
       "comments": 6
     },
     "u7qKGOpd8V8": {
-      "views": 2088,
+      "views": 2090,
       "likes": 187,
       "comments": 0
     },
@@ -685,8 +685,8 @@
       "comments": 0
     },
     "hccosZ4q44I": {
-      "views": 2589,
-      "likes": 402,
+      "views": 2596,
+      "likes": 405,
       "comments": 8
     },
     "bVn6_ehEEY8": {
@@ -701,16 +701,16 @@
     },
     "ZZ7PFCYnI5Q": {
       "views": 61,
-      "likes": 18,
+      "likes": 19,
       "comments": 0
     },
     "3S-Es_p6iPw": {
-      "views": 1207,
-      "likes": 64,
+      "views": 1235,
+      "likes": 70,
       "comments": 0
     },
     "mAatgvI293o": {
-      "views": 755,
+      "views": 761,
       "likes": 3,
       "comments": 0
     },
@@ -1250,7 +1250,7 @@
       "5B6m3tqYa5w": {
         "views": 1893,
         "averageViewDuration": 10,
-        "averageViewPercentage": 77.7,
+        "averageViewPercentage": 77.79,
         "likes": 162,
         "shares": 0,
         "subscribersGained": 3
@@ -1378,7 +1378,7 @@
       "PaI4bbxUcSs": {
         "views": 4202,
         "averageViewDuration": 11,
-        "averageViewPercentage": 87.88,
+        "averageViewPercentage": 87.89,
         "likes": 403,
         "shares": 0,
         "subscribersGained": 4
@@ -2371,6 +2371,12 @@
     },
     "053": {
       "at": "2026-12-25T02:21:46.151Z"
+    },
+    "052": {
+      "at": "2026-12-25T03:21:43.351Z"
+    },
+    "051": {
+      "at": "2026-12-25T03:21:45.452Z"
     }
   },
   "thumbs_error": null,
