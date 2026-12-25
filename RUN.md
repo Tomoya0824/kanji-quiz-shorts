@@ -40,6 +40,7 @@ YouTube への投稿は Google Apps Script（`apps_script/Code.gs`）が1時間�
   - `uploaded` に載った番号の `quizzes/NNN.json` に `youtube_id` が無ければ書き込み、`log.md` のその行に URL を追記する。
   - `last_error` があれば内容を `log.md` に書き、報告にも含める（投稿が止まっている可能性）。
   - `updated` が12時間以上前なら「Apps Script が止まっている可能性」として報告する。
+  - 初期配信の停止（104〜108・118 の型）の判断は、**投稿4h以降の値**で行う（4hで100回未満が目安）。投稿1〜2hの値は集計が追いついていないことがあり、それだけで「停止の疑い」と書かない（12-25 夕に 121 を1hで10回として誤報、13hで1,003回だった）。
   - `queue.json` の items のうち、作成から6時間以上たっても `uploaded` に無いものがあれば報告する。
 - **表紙（答えの出ない一覧画像）の確認（2026-12-24 追加）**：`status.json` に `script_version` と `thumbs` が無ければ、Apps Script が古い版のままで表紙設定が動いていない。毎回の報告の先頭に「Code.gs の貼り替えが必要」と書く（12-11〜12-23 はこれを見落として「thumbs_error なし」と報告していた）。`thumbs` に `error` の付いた番号があれば報告する。
 - **コメントへの自動返信（2026-12-24 追加）**：`status.json` の `replies`（返信した記録）と `reply_error` を見る。`reply_error` があれば報告する（権限エラーなら Apps Script の `appsscript.json` に `https://www.googleapis.com/auth/youtube.force-ssl` を足して `testReplies` を実行するようオーナーに頼む）。夕方の枠では、返信の判定が明らかにおかしいもの（感想に「おしい」と返した等）が無いか `replies` の comment と verdict を見て、あれば報告する。
