@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T12:21:44.743Z",
+  "updated": "2026-12-26T16:21:43.856Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -640,7 +640,7 @@
       "comments": 6
     },
     "8kmDGsDKJiw": {
-      "views": 2623,
+      "views": 2624,
       "likes": 239,
       "comments": 4
     },
@@ -700,7 +700,7 @@
       "comments": 0
     },
     "AGBg66U3ivU": {
-      "views": 1635,
+      "views": 1639,
       "likes": 204,
       "comments": 0
     },
@@ -710,17 +710,17 @@
       "comments": 0
     },
     "hccosZ4q44I": {
-      "views": 2754,
-      "likes": 453,
+      "views": 2770,
+      "likes": 457,
       "comments": 8
     },
     "bVn6_ehEEY8": {
-      "views": 1685,
-      "likes": 160,
+      "views": 1692,
+      "likes": 162,
       "comments": 2
     },
     "EzHahvko_8I": {
-      "views": 1452,
+      "views": 1457,
       "likes": 54,
       "comments": 2
     },
@@ -730,38 +730,38 @@
       "comments": 2
     },
     "3S-Es_p6iPw": {
-      "views": 1888,
-      "likes": 170,
+      "views": 1943,
+      "likes": 176,
       "comments": 0
     },
     "mAatgvI293o": {
-      "views": 1016,
+      "views": 1020,
       "likes": 9,
       "comments": 0
     },
     "MSPY0vJjSTE": {
-      "views": 1118,
+      "views": 1146,
       "likes": 16,
       "comments": 0
     },
     "ju4udocHQds": {
-      "views": 1299,
-      "likes": 63,
+      "views": 1360,
+      "likes": 68,
       "comments": 0
     },
     "dDQc7QiaCYw": {
-      "views": 1316,
-      "likes": 69,
+      "views": 1386,
+      "likes": 84,
       "comments": 2
     },
     "s6AoNUe_WVU": {
-      "views": 702,
+      "views": 954,
       "likes": 6,
       "comments": 0
     },
     "kqh01G_2E08": {
-      "views": 641,
-      "likes": 13,
+      "views": 1018,
+      "likes": 39,
       "comments": 1
     },
     "DA_ECTRFIgQ": {
@@ -995,7 +995,7 @@
       "comments": 0
     },
     "I-gpV957AJI": {
-      "views": 1090,
+      "views": 1091,
       "likes": 11,
       "comments": 0
     },
@@ -1271,7 +1271,7 @@
     }
   },
   "analytics": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-27",
     "videos": {
       "-TpX5-a3GqA": {
         "views": 1010,
@@ -2609,8 +2609,8 @@
   },
   "thumbs_error": null,
   "channel": {
-    "subscribers": 109,
-    "views": 147782,
+    "subscribers": 108,
+    "views": 148724,
     "videos": 127
   },
   "replies": [
