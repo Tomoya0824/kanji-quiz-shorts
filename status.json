@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T06:21:49.412Z",
+  "updated": "2026-12-26T07:21:47.035Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -655,7 +655,7 @@
       "comments": 0
     },
     "DPGr5THc9bs": {
-      "views": 250,
+      "views": 251,
       "likes": 36,
       "comments": 0
     },
@@ -685,13 +685,13 @@
       "comments": 6
     },
     "u7qKGOpd8V8": {
-      "views": 2142,
+      "views": 2144,
       "likes": 204,
       "comments": 0
     },
     "AGBg66U3ivU": {
-      "views": 1631,
-      "likes": 202,
+      "views": 1632,
+      "likes": 203,
       "comments": 0
     },
     "nbquhYq4hE0": {
@@ -700,17 +700,17 @@
       "comments": 0
     },
     "hccosZ4q44I": {
-      "views": 2749,
+      "views": 2750,
       "likes": 450,
       "comments": 8
     },
     "bVn6_ehEEY8": {
-      "views": 1656,
-      "likes": 153,
+      "views": 1664,
+      "likes": 155,
       "comments": 2
     },
     "EzHahvko_8I": {
-      "views": 1430,
+      "views": 1442,
       "likes": 54,
       "comments": 0
     },
@@ -720,12 +720,12 @@
       "comments": 0
     },
     "3S-Es_p6iPw": {
-      "views": 1748,
-      "likes": 155,
+      "views": 1784,
+      "likes": 157,
       "comments": 0
     },
     "mAatgvI293o": {
-      "views": 844,
+      "views": 848,
       "likes": 9,
       "comments": 0
     },
@@ -735,14 +735,14 @@
       "comments": 0
     },
     "ju4udocHQds": {
-      "views": 1151,
-      "likes": 47,
+      "views": 1172,
+      "likes": 50,
       "comments": 0
     },
     "dDQc7QiaCYw": {
-      "views": 1090,
-      "likes": 44,
-      "comments": 0
+      "views": 1135,
+      "likes": 47,
+      "comments": 2
     },
     "DA_ECTRFIgQ": {
       "views": 1342,
@@ -1085,7 +1085,7 @@
       "comments": 0
     },
     "D8xd0yCNRFE": {
-      "views": 1092,
+      "views": 1093,
       "likes": 7,
       "comments": 0
     },
@@ -2576,6 +2576,9 @@
     },
     "003": {
       "at": "2026-12-26T06:21:46.151Z"
+    },
+    "002": {
+      "at": "2026-12-26T07:21:43.104Z"
     }
   },
   "thumbs_error": null,
@@ -2685,6 +2688,12 @@
       "nnn": "116",
       "at": "2026-12-24T08:21:51.907Z",
       "comment": "息",
+      "verdict": "correct"
+    },
+    {
+      "nnn": "123",
+      "at": "2026-12-26T07:21:45.951Z",
+      "comment": "クラゲ",
       "verdict": "correct"
     }
   ],
