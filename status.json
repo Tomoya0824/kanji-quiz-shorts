@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T01:21:54.559Z",
+  "updated": "2026-12-26T02:21:49.863Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -645,7 +645,7 @@
       "comments": 8
     },
     "X43AAncP0t8": {
-      "views": 127,
+      "views": 126,
       "likes": 13,
       "comments": 0
     },
@@ -680,7 +680,7 @@
       "comments": 0
     },
     "MVWfI4o4-RQ": {
-      "views": 2448,
+      "views": 2447,
       "likes": 265,
       "comments": 6
     },
@@ -691,7 +691,7 @@
     },
     "AGBg66U3ivU": {
       "views": 1623,
-      "likes": 201,
+      "likes": 202,
       "comments": 0
     },
     "nbquhYq4hE0": {
@@ -700,8 +700,8 @@
       "comments": 0
     },
     "hccosZ4q44I": {
-      "views": 2730,
-      "likes": 445,
+      "views": 2733,
+      "likes": 447,
       "comments": 8
     },
     "bVn6_ehEEY8": {
@@ -710,17 +710,17 @@
       "comments": 2
     },
     "EzHahvko_8I": {
-      "views": 1419,
+      "views": 1420,
       "likes": 54,
       "comments": 0
     },
     "ZZ7PFCYnI5Q": {
-      "views": 102,
+      "views": 101,
       "likes": 23,
       "comments": 0
     },
     "3S-Es_p6iPw": {
-      "views": 1699,
+      "views": 1690,
       "likes": 149,
       "comments": 0
     },
@@ -730,18 +730,18 @@
       "comments": 0
     },
     "MSPY0vJjSTE": {
-      "views": 1021,
+      "views": 1013,
       "likes": 12,
       "comments": 0
     },
     "ju4udocHQds": {
-      "views": 1049,
-      "likes": 32,
+      "views": 1058,
+      "likes": 33,
       "comments": 0
     },
     "dDQc7QiaCYw": {
-      "views": 733,
-      "likes": 8,
+      "views": 864,
+      "likes": 13,
       "comments": 0
     },
     "DA_ECTRFIgQ": {
@@ -1480,7 +1480,7 @@
       "e00_cb-Bjto": {
         "views": 1192,
         "averageViewDuration": 12,
-        "averageViewPercentage": 93.66,
+        "averageViewPercentage": 93.45,
         "likes": 14,
         "shares": 0,
         "subscribersGained": 1
@@ -1592,7 +1592,7 @@
       "u7qKGOpd8V8": {
         "views": 2056,
         "averageViewDuration": 9,
-        "averageViewPercentage": 75.54,
+        "averageViewPercentage": 75.53,
         "likes": 180,
         "shares": 0,
         "subscribersGained": 3
@@ -2546,6 +2546,12 @@
     },
     "013": {
       "at": "2026-12-26T01:21:46.430Z"
+    },
+    "012": {
+      "at": "2026-12-26T02:21:43.574Z"
+    },
+    "011": {
+      "at": "2026-12-26T02:21:46.637Z"
     }
   },
   "thumbs_error": null,
