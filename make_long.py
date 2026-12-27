@@ -37,7 +37,9 @@ def intro_frame(t, comp, bg):
     text_center(d, W / 2, 250, comp["series"], font(FONT_BOLD, 48), (255, 255, 255, 190))
     if a > 0:
         d.rounded_rectangle([260, 350, W - 260, 660], 60, fill=(255, 255, 255, int(245 * min(1, a))))
-        text_center(d, W / 2, 505, comp["title_card"], font(SERIF, max(1, int(150 * a))), DARK)
+        # 2026-12-27: 長いタイトル（11字〜）が枠からはみ出したため、枠内に収まる大きさまで縮める
+        size = fit_one_line(d, comp["title_card"], SERIF, 150, 80, W - 600).size
+        text_center(d, W / 2, 505, comp["title_card"], font(SERIF, max(1, int(size * a))), DARK)
     b = ease_out((t - 0.9) / 0.4)
     if b > 0:
         text_center(d, W / 2 + (1 - b) * 60, 780, comp["subtitle"], font(FONT_BLACK, 84), ACCENT + (int(255 * b),))
