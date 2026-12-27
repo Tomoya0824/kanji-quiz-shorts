@@ -37,7 +37,7 @@ YouTube への投稿は Google Apps Script（`apps_script/Code.gs`）が1時間�
 
 ## 2. 前回までの結果を取り込む（毎回）
 - `status.json` を読む。
-  - `uploaded` に載った番号の `quizzes/NNN.json` に `youtube_id` が無ければ書き込み、`log.md` のその行に URL を追記する。
+  - `uploaded` に載った番号の `quizzes/NNN.json`（まとめ動画 `LNNN` は `compilations/LNNN.json`）に `youtube_id` が無ければ書き込み、`log.md` のその行に URL を追記する。
   - `last_error` があれば内容を `log.md` に書き、報告にも含める（投稿が止まっている可能性）。
   - `updated` が12時間以上前なら「Apps Script が止まっている可能性」として報告する。
   - 初期配信の停止（104〜108・118 の型）の判断は、**投稿4h以降の値**で行う（4hで100回未満が目安）。投稿1〜2hの値は集計が追いついていないことがあり、それだけで「停止の疑い」と書かない（12-25 夕に 121 を1hで10回として誤報、13hで1,003回だった）。
