@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T08:21:45.536Z",
+  "updated": "2026-12-27T09:21:47.869Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -726,12 +726,12 @@
     },
     "bVn6_ehEEY8": {
       "views": 1722,
-      "likes": 168,
+      "likes": 169,
       "comments": 2
     },
     "EzHahvko_8I": {
-      "views": 1488,
-      "likes": 56,
+      "views": 1500,
+      "likes": 57,
       "comments": 2
     },
     "ZZ7PFCYnI5Q": {
@@ -740,8 +740,8 @@
       "comments": 2
     },
     "3S-Es_p6iPw": {
-      "views": 2026,
-      "likes": 196,
+      "views": 2031,
+      "likes": 201,
       "comments": 0
     },
     "mAatgvI293o": {
@@ -750,37 +750,37 @@
       "comments": 0
     },
     "MSPY0vJjSTE": {
-      "views": 1173,
-      "likes": 19,
+      "views": 1175,
+      "likes": 20,
       "comments": 0
     },
     "ju4udocHQds": {
-      "views": 1428,
-      "likes": 75,
+      "views": 1445,
+      "likes": 76,
       "comments": 0
     },
     "dDQc7QiaCYw": {
-      "views": 1738,
-      "likes": 134,
+      "views": 1754,
+      "likes": 140,
       "comments": 4
     },
     "s6AoNUe_WVU": {
-      "views": 971,
+      "views": 973,
       "likes": 8,
       "comments": 0
     },
     "kqh01G_2E08": {
-      "views": 1415,
-      "likes": 108,
+      "views": 1453,
+      "likes": 115,
       "comments": 4
     },
     "YMRvtcP4e9M": {
-      "views": 1223,
-      "likes": 68,
-      "comments": 0
+      "views": 1261,
+      "likes": 77,
+      "comments": 2
     },
     "sIABTn6ZKmc": {
-      "views": 0,
+      "views": 8,
       "likes": 0,
       "comments": 0
     },
@@ -1015,7 +1015,7 @@
       "comments": 0
     },
     "I-gpV957AJI": {
-      "views": 1091,
+      "views": 1092,
       "likes": 11,
       "comments": 0
     },
@@ -2353,6 +2353,9 @@
     "126": {
       "at": "2026-12-26T23:21:43.565Z"
     },
+    "127": {
+      "at": "2026-12-27T09:21:43.580Z"
+    },
     "L002": {
       "at": "2026-12-23T17:21:43.571Z"
     },
@@ -2658,7 +2661,7 @@
   "channel": {
     "subscribers": 112,
     "views": 152711,
-    "videos": 128
+    "videos": 129
   },
   "replies": [
     {
@@ -2791,6 +2794,12 @@
       "nnn": "125",
       "at": "2026-12-27T06:21:43.341Z",
       "comment": "Aの伝家の宝刀😅",
+      "verdict": "correct"
+    },
+    {
+      "nnn": "126",
+      "at": "2026-12-27T09:21:46.739Z",
+      "comment": "息",
       "verdict": "correct"
     }
   ],
