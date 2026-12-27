@@ -1,6 +1,4 @@
 {
-  "approved": false,
-  "slot": "2026-12-27 昼",
   "category": "難読漢字",
   "style": "kanji",
   "series": "毎日1問・漢字クイズ",
@@ -14,7 +12,7 @@
   "answer_index": 2,
   "answer": "ひとで",
   "meaning_label": "意味",
-  "meaning": "腕が5本ある星形の海の生き物",
+  "meaning": "多くは腕が5本の星形の海の生き物",
   "example": "例：「人手」とも書く",
   "origin_label": "由来",
   "origin": "人の手に見えるので「ひとで」。\n字は星の形に見立てて「海星」",
