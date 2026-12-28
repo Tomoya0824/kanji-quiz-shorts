@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T13:21:45.642Z",
+  "updated": "2026-12-28T14:21:46.927Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -675,7 +675,7 @@
       "comments": 6
     },
     "8kmDGsDKJiw": {
-      "views": 2625,
+      "views": 2626,
       "likes": 239,
       "comments": 4
     },
@@ -760,12 +760,12 @@
       "comments": 2
     },
     "ZZ7PFCYnI5Q": {
-      "views": 113,
+      "views": 114,
       "likes": 26,
       "comments": 2
     },
     "3S-Es_p6iPw": {
-      "views": 2152,
+      "views": 2164,
       "likes": 213,
       "comments": 0
     },
@@ -775,13 +775,13 @@
       "comments": 0
     },
     "MSPY0vJjSTE": {
-      "views": 1236,
+      "views": 1238,
       "likes": 23,
       "comments": 0
     },
     "ju4udocHQds": {
-      "views": 1567,
-      "likes": 84,
+      "views": 1580,
+      "likes": 85,
       "comments": 0
     },
     "dDQc7QiaCYw": {
@@ -790,43 +790,43 @@
       "comments": 4
     },
     "s6AoNUe_WVU": {
-      "views": 1059,
+      "views": 1060,
       "likes": 9,
       "comments": 0
     },
     "kqh01G_2E08": {
-      "views": 1929,
-      "likes": 165,
+      "views": 1944,
+      "likes": 167,
       "comments": 5
     },
     "YMRvtcP4e9M": {
-      "views": 1954,
+      "views": 1967,
       "likes": 149,
-      "comments": 2
+      "comments": 4
     },
     "sIABTn6ZKmc": {
-      "views": 2061,
-      "likes": 119,
+      "views": 2089,
+      "likes": 121,
       "comments": 1
     },
     "pemy935quME": {
-      "views": 1667,
-      "likes": 131,
+      "views": 1734,
+      "likes": 136,
       "comments": 0
     },
     "DBRIXOEcKdM": {
-      "views": 1320,
-      "likes": 108,
+      "views": 1363,
+      "likes": 113,
       "comments": 2
     },
     "CdHkTYCd5KA": {
-      "views": 933,
-      "likes": 8,
+      "views": 950,
+      "likes": 9,
       "comments": 2
     },
     "dovmoSzapnQ": {
-      "views": 793,
-      "likes": 45,
+      "views": 867,
+      "likes": 52,
       "comments": 0
     },
     "DA_ECTRFIgQ": {
@@ -2901,6 +2901,12 @@
       "nnn": "129",
       "at": "2026-12-28T13:21:43.928Z",
       "comment": "とそ",
+      "verdict": "correct"
+    },
+    {
+      "nnn": "126",
+      "at": "2026-12-28T14:21:44.620Z",
+      "comment": "Bの青息吐息😅",
       "verdict": "correct"
     }
   ],
