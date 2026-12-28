@@ -1,0 +1,4 @@
+{
+  "note": "Claude が考えたコメント返信。Apps Script が次の実行で comments_pending にある thread_id へそのまま返信する（返信済み・消えたコメントは無視）。RUN.md 手順2参照",
+  "items": []
+}

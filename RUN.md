@@ -45,6 +45,13 @@ YouTube への投稿は Google Apps Script（`apps_script/Code.gs`）が1時間�
   - `queue.json` の items のうち、作成から6時間以上たっても `uploaded` に無いものがあれば報告する。
 - **表紙（答えの出ない一覧画像）の確認（2026-12-24 追加）**：`status.json` に `script_version` と `thumbs` が無ければ、Apps Script が古い版のままで表紙設定が動いていない。毎回の報告の先頭に「Code.gs の貼り替えが必要」と書く（12-11〜12-23 はこれを見落として「thumbs_error なし」と報告していた）。`thumbs` に `error` の付いた番号があれば報告する。
 - **コメントへの自動返信（2026-12-24 追加）**：`status.json` の `replies`（返信した記録）と `reply_error` を見る。`reply_error` があれば報告する（権限エラーなら Apps Script の `appsscript.json` に `https://www.googleapis.com/auth/youtube.force-ssl` を足して `testReplies` を実行するようオーナーに頼む）。夕方の枠では、返信の判定が明らかにおかしいもの（感想に「おしい」と返した等）が無いか `replies` の comment と verdict を見て、あれば報告する。
+- **感想・質問コメントへの返信（2026-12-29 オーナー指示「候補を出さずに勝手に送っていい」）**：`status.json` の `comments_pending`（答え以外のコメントで返信がまだのもの）を**毎回**見て、Claude が返信文を1つ決め、`reply_queue.json` の `items` に `{"thread_id": …, "nnn": …, "comment": 元のコメント, "reply": 返信文, "created": ISO日時}` で追加して push する（オーナーに候補を見せて選んでもらう必要はない。Apps Script が次の実行で送る）。
+  - 返信文は60字前後まで・丁寧で親しみのある口調。コメントの中身に具体的に応える（定型文のくり返しにしない）。最後に「また明日も挑戦してね」等を添えてよい。
+  - 答えは返信に書いてよいのは、コメント自体がその問題の答えや解説に触れている場合だけ。
+  - 内容の誤りの指摘・質問には、信頼できる情報源で確かめてから答える。指摘が正しければ認めてお礼を言い、`log.md` と報告に書く（オーナーに知らせる）。確かめられないことは断定しない。
+  - 返信しないもの：スパム・宣伝・リンクだけのもの、悪口・荒らし・政治や個人攻撃に関わるもの、個人情報を含むもの、意味の取れないもの。これらは `reply_queue.json` に積まず、`log.md` の配信続報の行に「返信せず n件」とだけ書く。
+  - 約束（「次は○○を出します」等）や、チャンネル外への誘導はしない。
+  - 送った結果は次回以降 `status.json` の `replies`（`verdict: "custom"`）で確かめる。`comments_pending` が無いときは Code.gs が古い版（`script_version` が 2026-12-29a 未満）なので、報告の先頭に「Code.gs の貼り替えが必要」と書く。
 - `channel`（登録者数・総再生数・動画数）があれば、夕方の枠で `growth.csv` に `日付,登録者数,総再生数,動画数` を1日1行追記する（同じ日付は追記しない）。
 - `stats` を `stats.csv` に `取得日時,NNN,youtube_id,経過時間h,views,likes,comments` で追記（同じ取得日時の重複は追記しない）。
 - `analytics.videos` があれば `retention.csv` に `取得日,NNN,youtube_id,views,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained` で追記（同じ取得日の重複は追記しない。ファイルが無ければ見出し行から作る）。`analytics.error` は報告に1行入れるだけでよい（投稿は止まらない）。

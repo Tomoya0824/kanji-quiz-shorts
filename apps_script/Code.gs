@@ -4,6 +4,8 @@
  * 1時間ごとに実行され、次のことを行う：
  *  1. GitHub の queue.json に載っている未投稿の動画を、古い順に1本だけ YouTube へ公開投稿する
  *  2. 投稿結果と全動画の再生数を GitHub の status.json に書き込む（Claude はこれを読む）
+ *  3. 答えのコメントには定型文で返信し、感想・質問などのコメントは status.json の comments_pending に出す。
+ *     Claude が考えた返信を reply_queue.json に積むと、次の実行でそのまま返信する（2026-12-29 オーナー了承）
  *
  * 必要な設定：
  *  - サービス「YouTube Data API v3」（識別子 YouTube）… appsscript.json で追加済み
@@ -16,7 +18,7 @@ const REPO = 'kanji-quiz-shorts';
 const REPO_RAW = 'https://raw.githubusercontent.com/' + OWNER + '/' + REPO + '/main/';
 const MAX_UPLOADS_PER_DAY = 4;          // 安全のための上限（日本時間で1日あたり。ショート3本＋日曜のまとめ動画1本）
 const STATS_INTERVAL_HOURS = 3;         // 再生数を書き込む間隔
-const SCRIPT_VERSION = '2026-12-24c';   // Claude が「貼り替え済みか」を status.json で確かめるための目印
+const SCRIPT_VERSION = '2026-12-29a';   // Claude が「貼り替え済みか」を status.json で確かめるための目印
 const THUMBS_PER_RUN = 2;
 const REPLY_MAX_PER_DAY = 20;           // コメントへの自動返信の1日の上限（API の1日の上限に収めるため）
 const REPLY_DAYS = 7;                   // 公開から何日以内の動画のコメントに返信するか
@@ -125,6 +127,7 @@ function pushStatus() {
     channel: fetchChannel_(),
     replies: JSON.parse(props.getProperty('replies_log') || '[]').slice(-30),
     reply_error: props.getProperty('reply_error') || null,
+    comments_pending: Object.values(JSON.parse(props.getProperty('comments_pending') || '{}')),
     script_version: SCRIPT_VERSION,
   };
   githubPut_('status.json', JSON.stringify(status, null, 2), 'Apps Script: 投稿結果と再生数を更新');
@@ -277,7 +280,28 @@ function replyComments_() {
   const log = JSON.parse(props.getProperty('replies_log') || '[]');
   const uploaded = JSON.parse(props.getProperty('uploaded') || '{}');
   const since = Date.now() - REPLY_DAYS * 24 * 3600 * 1000;
+  const pending = JSON.parse(props.getProperty('comments_pending') || '{}');   // スレッドID → コメント
   let changed = false;
+
+  // Claude が reply_queue.json に積んだ返信を送る
+  let rq = { items: [] };
+  try { rq = fetchJson_(REPO_RAW + 'reply_queue.json'); } catch (e) { /* 無ければ何もしない */ }
+  for (const it of (rq.items || [])) {
+    if (count >= REPLY_MAX_PER_DAY) break;
+    if (!it.thread_id || !it.reply || !pending[it.thread_id]) continue;   // 返信済み・対象外
+    try {
+      YouTube.Comments.insert({ snippet: { parentId: it.thread_id, textOriginal: String(it.reply).slice(0, 500) } }, 'snippet');
+      count++;
+      log.push({ nnn: pending[it.thread_id].nnn, at: new Date().toISOString(), comment: String(pending[it.thread_id].comment).slice(0, 40), verdict: 'custom', reply: String(it.reply).slice(0, 80) });
+      delete pending[it.thread_id];
+      changed = true;
+      props.deleteProperty('reply_error');
+    } catch (e) {
+      props.setProperty('reply_error', new Date().toISOString() + ' custom ' + String(e).slice(0, 300));
+      if (/forbidden|permission|insufficient|scope|403/i.test(String(e))) break;
+      if (/notFound|404/i.test(String(e))) { delete pending[it.thread_id]; changed = true; }   // コメントが消された
+    }
+  }
 
   const targets = Object.keys(uploaded).filter(n => !n.startsWith('L') && uploaded[n].at && Date.parse(uploaded[n].at) > since);
   for (const n of targets) {
@@ -286,17 +310,35 @@ function replyComments_() {
     try {
       threads = YouTube.CommentThreads.list('snippet', { videoId: uploaded[n].id, maxResults: 50, order: 'time', textFormat: 'plainText' }).items || [];
     } catch (e) { continue; }   // コメントが無効な動画など
+    // 返信の無い感想・質問などを comments_pending に集める（Claude が返信を考える）
+    const backfill = !props.getProperty('pending_backfilled');   // 新しい版の初回だけ、処理済みのコメントも見直す
+    let quiz = null;
+    for (const th of threads) {
+      const top = th.snippet.topLevelComment.snippet;
+      const mine = top.authorChannelId && top.authorChannelId.value === myId;
+      if (th.snippet.totalReplyCount > 0 || mine) {
+        if (pending[th.id]) { delete pending[th.id]; changed = true; }
+      } else if (backfill && seen[th.id] && !pending[th.id]) {
+        if (!quiz) { try { quiz = fetchJson_(REPO_RAW + 'quizzes/' + n + '.json'); } catch (e) { break; } }
+        if (!judgeAnswer_(top.textDisplay || top.textOriginal || '', quiz)) {
+          pending[th.id] = { thread_id: th.id, nnn: n, comment: String(top.textDisplay || top.textOriginal || '').slice(0, 200), author: String(top.authorDisplayName || '').slice(0, 40), at: top.publishedAt };
+          changed = true;
+        }
+      }
+    }
     const fresh = threads.filter(th => !seen[th.id]);
     if (!fresh.length) continue;
-    let quiz;
-    try { quiz = fetchJson_(REPO_RAW + 'quizzes/' + n + '.json'); } catch (e) { continue; }
+    if (!quiz) { try { quiz = fetchJson_(REPO_RAW + 'quizzes/' + n + '.json'); } catch (e) { continue; } }
     for (const th of fresh) {
       seen[th.id] = Date.now(); changed = true;
       const top = th.snippet.topLevelComment.snippet;
       if (top.authorChannelId && top.authorChannelId.value === myId) continue;   // 自分のコメント
       if (th.snippet.totalReplyCount > 0) continue;                               // すでに返信がある
       const verdict = judgeAnswer_(top.textDisplay || top.textOriginal || '', quiz);
-      if (!verdict) continue;
+      if (!verdict) {
+        pending[th.id] = { thread_id: th.id, nnn: n, comment: String(top.textDisplay || top.textOriginal || '').slice(0, 200), author: String(top.authorDisplayName || '').slice(0, 40), at: top.publishedAt };
+        continue;
+      }
       if (count >= REPLY_MAX_PER_DAY) break;
       try {
         YouTube.Comments.insert({ snippet: { parentId: th.id, textOriginal: verdict === 'correct' ? REPLY_CORRECT : REPLY_WRONG } }, 'snippet');
@@ -318,6 +360,9 @@ function replyComments_() {
   const cut = Date.now() - 14 * 24 * 3600 * 1000;
   Object.keys(seen).forEach(k => { if (seen[k] < cut) delete seen[k]; });
   props.setProperty('reply_seen', JSON.stringify(seen));
+  Object.keys(pending).forEach(k => { if (Date.parse(pending[k].at || 0) < cut) delete pending[k]; });
+  props.setProperty('comments_pending', JSON.stringify(pending));
+  props.setProperty('pending_backfilled', '1');
   props.setProperty('replies_log', JSON.stringify(log.slice(-100)));
   props.setProperty('reply_day', JSON.stringify({ date: today, count: count }));
   return changed;
