@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T11:21:48.556Z",
+  "updated": "2026-12-28T13:21:45.642Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -775,18 +775,18 @@
       "comments": 0
     },
     "MSPY0vJjSTE": {
-      "views": 1228,
+      "views": 1236,
       "likes": 23,
       "comments": 0
     },
     "ju4udocHQds": {
-      "views": 1548,
-      "likes": 83,
+      "views": 1567,
+      "likes": 84,
       "comments": 0
     },
     "dDQc7QiaCYw": {
-      "views": 1965,
-      "likes": 165,
+      "views": 1984,
+      "likes": 167,
       "comments": 4
     },
     "s6AoNUe_WVU": {
@@ -795,38 +795,38 @@
       "comments": 0
     },
     "kqh01G_2E08": {
-      "views": 1911,
-      "likes": 163,
+      "views": 1929,
+      "likes": 165,
       "comments": 5
     },
     "YMRvtcP4e9M": {
-      "views": 1918,
-      "likes": 143,
+      "views": 1954,
+      "likes": 149,
       "comments": 2
     },
     "sIABTn6ZKmc": {
-      "views": 1997,
-      "likes": 113,
+      "views": 2061,
+      "likes": 119,
       "comments": 1
     },
     "pemy935quME": {
-      "views": 1613,
-      "likes": 119,
+      "views": 1667,
+      "likes": 131,
       "comments": 0
     },
     "DBRIXOEcKdM": {
-      "views": 1202,
-      "likes": 83,
-      "comments": 0
+      "views": 1320,
+      "likes": 108,
+      "comments": 2
     },
     "CdHkTYCd5KA": {
-      "views": 720,
-      "likes": 5,
+      "views": 933,
+      "likes": 8,
       "comments": 2
     },
     "dovmoSzapnQ": {
-      "views": 19,
-      "likes": 14,
+      "views": 793,
+      "likes": 45,
       "comments": 0
     },
     "DA_ECTRFIgQ": {
@@ -1135,7 +1135,7 @@
       "comments": 0
     },
     "EFoz1PQzQGo": {
-      "views": 1220,
+      "views": 1221,
       "likes": 85,
       "comments": 0
     },
@@ -1215,7 +1215,7 @@
       "comments": 0
     },
     "wQspNx-oBIQ": {
-      "views": 1206,
+      "views": 1207,
       "likes": 9,
       "comments": 0
     },
@@ -1225,7 +1225,7 @@
       "comments": 0
     },
     "J7dz15Y7F2U": {
-      "views": 1614,
+      "views": 1617,
       "likes": 41,
       "comments": 0
     },
@@ -1330,8 +1330,8 @@
       "comments": 0
     },
     "U3ze5QWkrkM": {
-      "views": 91,
-      "likes": 2,
+      "views": 126,
+      "likes": 3,
       "comments": 0
     },
     "rEfvBEAqZ4s": {
@@ -2748,7 +2748,7 @@
   },
   "thumbs_error": null,
   "channel": {
-    "subscribers": 129,
+    "subscribers": 131,
     "views": 158605,
     "videos": 134
   },
@@ -2895,6 +2895,12 @@
       "nnn": "130",
       "at": "2026-12-28T11:21:47.210Z",
       "comment": "Cの1年の計は元旦にあり😅",
+      "verdict": "correct"
+    },
+    {
+      "nnn": "129",
+      "at": "2026-12-28T13:21:43.928Z",
+      "comment": "とそ",
       "verdict": "correct"
     }
   ],
