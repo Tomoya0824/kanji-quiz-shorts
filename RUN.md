@@ -97,6 +97,7 @@ YouTube への投稿は Google Apps Script（`apps_script/Code.gs`）が1時間�
 - なぞなぞは「答えが一つに決まるか」「解説で納得できるか」を自分で厳しくチェックする。
 
 ## 6. 動画生成と確認
+- **試し枠（`"format": "challenge"`・実験 E4）は `python3 make_challenge.py quizzes/NNN.json videos/NNN.mp4`** で作る（確認フレームは `GENRES.md`「試し枠（脳トレ型）」）。それ以外は下のとおり `make_short.py`。
 ```
 python3 make_short.py quizzes/NNN.json videos/NNN.mp4
 ```
