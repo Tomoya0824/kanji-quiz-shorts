@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T09:21:47.503Z",
+  "updated": "2026-12-29T10:21:47.805Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -171,6 +171,11 @@
       "id": "QiCBBvwnqKo",
       "date": "2026-12-29",
       "at": "2026-12-29T08:21:41.856Z"
+    },
+    "134": {
+      "id": "WSKMV2-JjSc",
+      "date": "2026-12-29",
+      "at": "2026-12-29T10:21:41.665Z"
     },
     "002": {
       "id": "DA_ECTRFIgQ",
@@ -785,17 +790,17 @@
       "comments": 0
     },
     "MSPY0vJjSTE": {
-      "views": 1252,
+      "views": 1251,
       "likes": 24,
       "comments": 0
     },
     "ju4udocHQds": {
-      "views": 1618,
+      "views": 1622,
       "likes": 89,
       "comments": 0
     },
     "dDQc7QiaCYw": {
-      "views": 2011,
+      "views": 2013,
       "likes": 170,
       "comments": 4
     },
@@ -805,48 +810,53 @@
       "comments": 0
     },
     "kqh01G_2E08": {
-      "views": 1983,
-      "likes": 176,
+      "views": 1991,
+      "likes": 177,
       "comments": 6
     },
     "YMRvtcP4e9M": {
-      "views": 2057,
-      "likes": 166,
+      "views": 2065,
+      "likes": 169,
       "comments": 4
     },
     "sIABTn6ZKmc": {
-      "views": 2175,
-      "likes": 135,
+      "views": 2178,
+      "likes": 136,
       "comments": 2
     },
     "pemy935quME": {
-      "views": 1919,
-      "likes": 168,
+      "views": 1914,
+      "likes": 167,
       "comments": 0
     },
     "DBRIXOEcKdM": {
-      "views": 1700,
-      "likes": 156,
+      "views": 1715,
+      "likes": 164,
       "comments": 2
     },
     "CdHkTYCd5KA": {
-      "views": 981,
-      "likes": 11,
+      "views": 988,
+      "likes": 13,
       "comments": 2
     },
     "dovmoSzapnQ": {
-      "views": 1412,
-      "likes": 144,
+      "views": 1438,
+      "likes": 154,
       "comments": 2
     },
     "tWMSDzxWgQ4": {
-      "views": 920,
-      "likes": 22,
-      "comments": 0
+      "views": 936,
+      "likes": 28,
+      "comments": 3
     },
     "QiCBBvwnqKo": {
-      "views": 9,
-      "likes": 6,
+      "views": 533,
+      "likes": 13,
+      "comments": 0
+    },
+    "WSKMV2-JjSc": {
+      "views": 0,
+      "likes": 0,
       "comments": 0
     },
     "DA_ECTRFIgQ": {
@@ -1350,7 +1360,7 @@
       "comments": 0
     },
     "U3ze5QWkrkM": {
-      "views": 319,
+      "views": 301,
       "likes": 3,
       "comments": 0
     },
@@ -1363,14 +1373,6 @@
   "analytics": {
     "as_of": "2026-12-29",
     "videos": {
-      "-TpX5-a3GqA": {
-        "views": 1010,
-        "averageViewDuration": 9,
-        "averageViewPercentage": 67.95,
-        "likes": 5,
-        "shares": 0,
-        "subscribersGained": 0
-      },
       "15m3CToGnkA": {
         "views": 967,
         "averageViewDuration": 8,
@@ -1707,6 +1709,14 @@
         "shares": 0,
         "subscribersGained": 1
       },
+      "-TpX5-a3GqA": {
+        "views": 1010,
+        "averageViewDuration": 9,
+        "averageViewPercentage": 67.95,
+        "likes": 5,
+        "shares": 0,
+        "subscribersGained": 0
+      },
       "0rBJJOEROOQ": {
         "views": 28,
         "averageViewDuration": 6,
@@ -1897,14 +1907,6 @@
         "averageViewPercentage": 70.82,
         "likes": 40,
         "shares": 2,
-        "subscribersGained": 0
-      },
-      "T_fRR-3X_UI": {
-        "views": 1053,
-        "averageViewDuration": 10,
-        "averageViewPercentage": 73.6,
-        "likes": 4,
-        "shares": 0,
         "subscribersGained": 0
       },
       "Uh-FqyUOOM4": {
@@ -2258,6 +2260,14 @@
         "likes": 8,
         "shares": 0,
         "subscribersGained": 2
+      },
+      "T_fRR-3X_UI": {
+        "views": 1053,
+        "averageViewDuration": 10,
+        "averageViewPercentage": 73.6,
+        "likes": 4,
+        "shares": 0,
+        "subscribersGained": 0
       },
       "TyMDuE3Svow": {
         "views": 1931,
@@ -2798,7 +2808,7 @@
   },
   "thumbs_error": null,
   "channel": {
-    "subscribers": 132,
+    "subscribers": 133,
     "views": 164623,
     "videos": 136
   },
@@ -2963,6 +2973,12 @@
       "nnn": "131",
       "at": "2026-12-29T08:21:45.249Z",
       "comment": "ひらかた",
+      "verdict": "correct"
+    },
+    {
+      "nnn": "132",
+      "at": "2026-12-29T10:21:46.294Z",
+      "comment": "Bのみをこにする😅",
       "verdict": "correct"
     }
   ],
