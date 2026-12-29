@@ -21,13 +21,18 @@ DARK = (25, 25, 45)
 # ---------- ladder ----------
 L_IN, L_C0, L_C1, L_STEP, L_LOOP, L_END = 0.0, 0.8, 6.8, 0.9, 12.6, 13.0
 
+def step(q):  # 読みを出す間隔：語が多いときは短くして、全部を約3.6秒で出し終える
+    return min(L_STEP, 3.6 / len(q["items"]))
+
 def ladder_frame(t, q, bg):
     img = bg.copy()
     d = ImageDraw.Draw(img, "RGBA")
     text_center(d, W / 2, 120, q["series"], font(FONT_BOLD, 40), (255, 255, 255, 170))
     text_center(d, W / 2, 245, q["hook"], fit_one_line(d, q["hook"], FONT_BLACK, 88, 56, W - 100), ACCENT)
     items = q["items"]
-    top, rh = 380, 215
+    top = 380
+    rh = min(215, 1150 / len(items))
+    k = rh / 215  # 行が多いときは全体を縮める
     for i, it in enumerate(items):
         a = pop(t, L_IN + 0.08 * i, 0.3)
         if a <= 0: continue
@@ -35,26 +40,26 @@ def ladder_frame(t, q, bg):
         x_off = int((1 - min(1, a)) * 120)
         # level pill
         hard = i == len(items) - 1
-        d.rounded_rectangle([50 + x_off, cy - 44, 230 + x_off, cy + 44], 44,
+        d.rounded_rectangle([50 + x_off, cy - 44 * k, 230 + x_off, cy + 44 * k], 44 * k,
                             fill=(WRONG if hard else ACCENT) + (255,))
-        text_center(d, 140 + x_off, cy, it["level"], font(FONT_BLACK, 50), WHITE if hard else DARK)
+        text_center(d, 140 + x_off, cy, it["level"], font(FONT_BLACK, int(50 * k)), WHITE if hard else DARK)
         # card
-        d.rounded_rectangle([255 + x_off, cy - 92, W - 45 + x_off, cy + 92], 32, fill=(246, 246, 248, 255))
-        rt = L_C1 + 0.15 + L_STEP * i
+        d.rounded_rectangle([255 + x_off, cy - 92 * k, W - 45 + x_off, cy + 92 * k], 32, fill=(246, 246, 248, 255))
+        rt = L_C1 + 0.15 + step(q) * i
         shown = t >= rt
-        kf = fit_one_line(d, it["word"], SERIF, 128, 70, 380 if shown else 700)
+        kf = fit_one_line(d, it["word"], SERIF, int(128 * k), 60, 380 if shown else 700)
         kx = 300 + x_off if shown else (255 + W - 45) / 2 + x_off
         if shown:
             b = d.textbbox((0, 0), it["word"], font=kf)
             d.text((kx - b[0], cy - (b[3] - b[1]) / 2 - b[1]), it["word"], font=kf, fill=DARK)
             s = pop(t, rt, 0.3)
-            rf = fit_one_line(d, it["reading"], FONT_BLACK, 70, 40, 330)
+            rf = fit_one_line(d, it["reading"], FONT_BLACK, int(70 * k), 36, 330)
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             ld = ImageDraw.Draw(layer, "RGBA")
-            ld.rounded_rectangle([690 + x_off, cy - 58, W - 65 + x_off, cy + 58], 28, fill=CORRECT + (255,))
+            ld.rounded_rectangle([690 + x_off, cy - 58 * k, W - 65 + x_off, cy + 58 * k], 28, fill=CORRECT + (255,))
             text_center(ld, (690 + W - 65) / 2 + x_off, cy, it["reading"], rf, WHITE)
             if s < 1:
-                box = (690, int(cy - 60), W - 60, int(cy + 60))
+                box = (690, int(cy - 60 * k), W - 60, int(cy + 60 * k))
                 part = layer.crop(box)
                 sc = max(0.05, s)
                 pw, ph = max(1, int(part.width * sc)), max(1, int(part.height * sc))
@@ -75,8 +80,8 @@ def ladder_frame(t, q, bg):
         text_center(d, W / 2, by + 100, f"あと{left}秒！ いくつ読める？", font(FONT_BLACK, 64), WHITE)
     elif t < L_C0:
         text_center(d, W / 2, by + 100, q.get("prompt", "何個読めるか数えてね！"), font(FONT_BLACK, 64), WHITE)
-    elif t >= L_C1 + 0.15 + L_STEP * len(items) - 0.4:
-        a = pop(t, L_C1 + 0.15 + L_STEP * len(items) - 0.4, 0.35)
+    elif t >= L_C1 + 0.15 + step(q) * len(items) - 0.4:
+        a = pop(t, L_C1 + 0.15 + step(q) * len(items) - 0.4, 0.35)
         if a > 0:
             d.rounded_rectangle([80, by + 30, W - 80, by + 170], 70, fill=ACCENT + (255,))
             text_center(d, W / 2, by + 100, q.get("outro", "何個読めた？ コメントで教えてね！"), fit_one_line(d, q.get("outro", "何個読めた？ コメントで教えてね！"), FONT_BLACK, 58, 36, W - 220), DARK)
@@ -178,7 +183,7 @@ def make_audio(q, path):
         for i in range(int(L_C1 - L_C0)):
             add(L_C0 + i, tone(1500, 0.08, 0.35, 40))
         for i in range(len(q["items"])):
-            add(L_C1 + 0.15 + L_STEP * i, tone(659.3 + 90 * i, 0.4, 0.25, 6) + tone(1318.5 + 180 * i, 0.4, 0.1, 8))
+            add(L_C1 + 0.15 + step(q) * i, tone(659.3 + 90 * i, 0.4, 0.25, 6) + tone(1318.5 + 180 * i, 0.4, 0.1, 8))
     else:
         for i in range(int(S_C1 - S_C0)):
             add(S_C0 + i, tone(1500, 0.08, 0.35, 40))
