@@ -1,10 +1,8 @@
 {
-  "approved": false,
-  "slot": "2026-12-29 夕",
   "category": "四字熟語・ことわざ",
   "style": "kanji",
   "series": "毎日1問・四字熟語＆ことわざ",
-  "hook": "ニュースでよく聞く四字熟語",
+  "hook": "ニュースでおなじみの四字熟語",
   "question": "前代未□",
   "choices": [
     "聞",
