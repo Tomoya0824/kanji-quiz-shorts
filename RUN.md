@@ -54,7 +54,7 @@ YouTube への投稿は Google Apps Script（`apps_script/Code.gs`）が1時間�
   - 約束（「次は○○を出します」等）や、チャンネル外への誘導はしない。
   - 送った結果は次回以降 `status.json` の `replies`（`verdict: "custom"`）で確かめる。`comments_pending` が無いときは Code.gs が古い版（`script_version` が 2026-12-29a 未満）なので、報告の先頭に「Code.gs の貼り替えが必要」と書く。
 - `channel`（登録者数・総再生数・動画数）があれば、夕方の枠で `growth.csv` に `日付,登録者数,総再生数,動画数` を1日1行追記する（同じ日付は追記しない）。
-- `stats` を `stats.csv` に `取得日時,NNN,youtube_id,経過時間h,views,likes,comments` で追記（同じ取得日時の重複は追記しない）。
+- `stats` を `stats.csv` に `取得日時,NNN,youtube_id,経過時間h,views,likes,comments` で追記（同じ取得日時の重複は追記しない）。経過時間は `uploaded` の `at` から `updated` までの時間（切り捨て）。`uploaded` に無い 001（rEfvBEAqZ4s・手動投稿）は `stats.csv`・`retention.csv` に追記しない（2026-12-31 追加）。
 - `analytics.videos` があれば `retention.csv` に `取得日,NNN,youtube_id,views,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained` で追記（同じ取得日の重複は追記しない。ファイルが無ければ見出し行から作る）。`analytics.error` は報告に1行入れるだけでよい（投稿は止まらない）。実験の判定・比較に使う平均視聴率は、その動画が72hに達した日（60〜84h）の取得日の値に固定する（analytics は取得日ごとに値が揺れ、125 は 12-29 85.6%→12-30 139.7% になった。2026-12-30 朝 追加）。
 - 夕方の分析では、`retention.csv` の平均視聴率（％）もジャンル・型ごとに比べる。**ショートでは平均視聴率（ループ込みで100%超もあり得る）が初期配信の続き方を最も左右する**ので、いいね率と並ぶ主指標にする。
 
