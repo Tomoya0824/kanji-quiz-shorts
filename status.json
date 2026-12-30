@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T23:21:53.666Z",
+  "updated": "2026-12-30T03:21:44.853Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -805,8 +805,8 @@
       "comments": 0
     },
     "dDQc7QiaCYw": {
-      "views": 2029,
-      "likes": 174,
+      "views": 2033,
+      "likes": 175,
       "comments": 4
     },
     "s6AoNUe_WVU": {
@@ -815,58 +815,58 @@
       "comments": 0
     },
     "kqh01G_2E08": {
-      "views": 2015,
-      "likes": 184,
+      "views": 2020,
+      "likes": 185,
       "comments": 6
     },
     "YMRvtcP4e9M": {
-      "views": 2090,
-      "likes": 176,
+      "views": 2096,
+      "likes": 177,
       "comments": 4
     },
     "sIABTn6ZKmc": {
-      "views": 2212,
+      "views": 2224,
       "likes": 141,
       "comments": 2
     },
     "pemy935quME": {
-      "views": 1966,
-      "likes": 176,
+      "views": 1974,
+      "likes": 177,
       "comments": 0
     },
     "DBRIXOEcKdM": {
-      "views": 1797,
+      "views": 1804,
       "likes": 181,
       "comments": 2
     },
     "CdHkTYCd5KA": {
-      "views": 1000,
+      "views": 1001,
       "likes": 13,
       "comments": 2
     },
     "dovmoSzapnQ": {
-      "views": 1716,
-      "likes": 200,
+      "views": 1762,
+      "likes": 204,
       "comments": 4
     },
     "tWMSDzxWgQ4": {
-      "views": 1439,
-      "likes": 98,
+      "views": 1520,
+      "likes": 113,
       "comments": 3
     },
     "QiCBBvwnqKo": {
-      "views": 1182,
-      "likes": 62,
+      "views": 1256,
+      "likes": 74,
       "comments": 0
     },
     "WSKMV2-JjSc": {
-      "views": 1049,
-      "likes": 26,
+      "views": 1084,
+      "likes": 34,
       "comments": 0
     },
     "fg0550dZ4B8": {
-      "views": 4,
-      "likes": 1,
+      "views": 923,
+      "likes": 6,
       "comments": 0
     },
     "DA_ECTRFIgQ": {
@@ -1370,7 +1370,7 @@
       "comments": 0
     },
     "U3ze5QWkrkM": {
-      "views": 360,
+      "views": 362,
       "likes": 3,
       "comments": 0
     },
@@ -1600,9 +1600,9 @@
         "subscribersGained": 0
       },
       "dDQc7QiaCYw": {
-        "views": 1977,
+        "views": 1978,
         "averageViewDuration": 10,
-        "averageViewPercentage": 87.27,
+        "averageViewPercentage": 87.71,
         "likes": 165,
         "shares": 1,
         "subscribersGained": 3
@@ -1632,7 +1632,7 @@
         "subscribersGained": 0
       },
       "hccosZ4q44I": {
-        "views": 2777,
+        "views": 2776,
         "averageViewDuration": 9,
         "averageViewPercentage": 76.2,
         "likes": 459,
@@ -1648,9 +1648,9 @@
         "subscribersGained": 1
       },
       "ju4udocHQds": {
-        "views": 1555,
+        "views": 1550,
         "averageViewDuration": 10,
-        "averageViewPercentage": 78.7,
+        "averageViewPercentage": 78.69,
         "likes": 82,
         "shares": 0,
         "subscribersGained": 1
@@ -2856,8 +2856,8 @@
   },
   "thumbs_error": null,
   "channel": {
-    "subscribers": 138,
-    "views": 166394,
+    "subscribers": 139,
+    "views": 169653,
     "videos": 138
   },
   "replies": [
