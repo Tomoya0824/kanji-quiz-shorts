@@ -202,14 +202,16 @@ def _choices_and_rest(img, d, t, q, revealed, endcard, style):
         if a > 0:
             example = q.get("example", "")
             extra = q.get("origin", "")
-            f_main, f_ex, f_extra = font(FONT_BOLD, 42), font(FONT_BOLD, 38), font(FONT_BOLD, 36)
+            big = q.get("origin_size") == "big"  # 実験 E5（2027-01-01〜）：由来・解説の行を大きく
+            f_main, f_ex, f_extra = font(FONT_BOLD, 42), font(FONT_BOLD, 38), font(FONT_BOLD, 42 if big else 36)
+            lh_x, pmax = (54, 410) if big else (46, 345)
             main_lines = wrap(d, f"{q.get('meaning_label', '意味')}：{q['meaning']}", f_main, W - 200)[:2]
             ex_lines = wrap(d, example, f_ex, W - 200)[:1] if example else []
             label = q.get("origin_label", "由来")
             extra_lines = wrap(d, f"{label}：{extra}", f_extra, W - 200) if extra else []
-            room = 345 - 40 - 58 * len(main_lines) - 54 * len(ex_lines) - (30 if extra_lines else 0)
-            extra_lines = extra_lines[:max(0, room // 46)]
-            ph = 40 + 58 * len(main_lines) + 54 * len(ex_lines) + (30 + 46 * len(extra_lines) if extra_lines else 0)
+            room = pmax - 40 - 58 * len(main_lines) - 54 * len(ex_lines) - (30 if extra_lines else 0)
+            extra_lines = extra_lines[:max(0, room // lh_x)]
+            ph = 40 + 58 * len(main_lines) + 54 * len(ex_lines) + (30 + lh_x * len(extra_lines) if extra_lines else 0)
             y0 = 1555 + (1 - a) * 80
             d.rounded_rectangle([70, y0, W - 70, y0 + ph], 36, fill=(0, 0, 0, int(150 * a)))
             y = y0 + 20 + 29
@@ -223,7 +225,7 @@ def _choices_and_rest(img, d, t, q, revealed, endcard, style):
                     d.line([140, y - 22, W - 140, y - 22], fill=(255, 255, 255, int(60 * b)), width=2)
                     y += 8
                     for ln in extra_lines:
-                        text_center(d, W / 2, y, ln, f_extra, (200, 220, 255, int(255 * b))); y += 46
+                        text_center(d, W / 2, y, ln, f_extra, (200, 220, 255, int(255 * b))); y += lh_x
         s2 = pop(t, T_REVEAL, 0.4)
         if s2 > 0 and t < T_CTA:
             text_center(d, W / 2, 985, "正解！" if ANIM else "正解は…", font(FONT_BLACK, int((72 if ANIM else 60) * s2) or 1), CORRECT if ANIM else WHITE)

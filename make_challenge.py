@@ -47,13 +47,13 @@ def ladder_frame(t, q, bg):
         d.rounded_rectangle([255 + x_off, cy - 92 * k, W - 45 + x_off, cy + 92 * k], 32, fill=(246, 246, 248, 255))
         rt = L_C1 + 0.15 + step(q) * i
         shown = t >= rt
-        kf = fit_one_line(d, it["word"], SERIF, int(128 * k), 60, 380 if shown else 700)
+        kf = fit_one_line(d, it["word"], SERIF, int(128 * k), 60, 365 if shown else 700)
         kx = 300 + x_off if shown else (255 + W - 45) / 2 + x_off
         if shown:
             b = d.textbbox((0, 0), it["word"], font=kf)
             d.text((kx - b[0], cy - (b[3] - b[1]) / 2 - b[1]), it["word"], font=kf, fill=DARK)
             s = pop(t, rt, 0.3)
-            rf = fit_one_line(d, it["reading"], FONT_BLACK, int(70 * k), 36, 330)
+            rf = fit_one_line(d, it["reading"], FONT_BLACK, int(70 * k), 36, 285)  # 札の幅325pxに左右の余白
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             ld = ImageDraw.Draw(layer, "RGBA")
             ld.rounded_rectangle([690 + x_off, cy - 58 * k, W - 65 + x_off, cy + 58 * k], 28, fill=CORRECT + (255,))
