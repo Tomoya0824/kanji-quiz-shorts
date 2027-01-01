@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T08:21:49.648Z",
+  "updated": "2027-01-01T09:21:48.284Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -870,74 +870,74 @@
       "comments": 0
     },
     "DBRIXOEcKdM": {
-      "views": 1960,
+      "views": 1961,
       "likes": 207,
       "comments": 2
     },
     "CdHkTYCd5KA": {
-      "views": 1104,
+      "views": 1107,
       "likes": 23,
       "comments": 2
     },
     "dovmoSzapnQ": {
-      "views": 2052,
-      "likes": 265,
+      "views": 2053,
+      "likes": 266,
       "comments": 5
     },
     "tWMSDzxWgQ4": {
       "views": 1994,
-      "likes": 182,
+      "likes": 183,
       "comments": 5
     },
     "QiCBBvwnqKo": {
-      "views": 1717,
-      "likes": 159,
+      "views": 1733,
+      "likes": 160,
       "comments": 1
     },
     "WSKMV2-JjSc": {
-      "views": 1363,
-      "likes": 92,
+      "views": 1368,
+      "likes": 93,
       "comments": 2
     },
     "fg0550dZ4B8": {
-      "views": 1417,
-      "likes": 127,
+      "views": 1435,
+      "likes": 128,
       "comments": 0
     },
     "JIo7AFL-K2w": {
-      "views": 1520,
-      "likes": 99,
+      "views": 1528,
+      "likes": 100,
       "comments": 0
     },
     "8mIkjI-Zezs": {
-      "views": 1411,
-      "likes": 107,
+      "views": 1413,
+      "likes": 108,
       "comments": 2
     },
     "EYB1-df16ME": {
-      "views": 1501,
-      "likes": 165,
+      "views": 1533,
+      "likes": 181,
       "comments": 4
     },
     "EYdTDypeheM": {
-      "views": 936,
+      "views": 938,
       "likes": 3,
       "comments": 0
     },
     "aqPg36BRQNY": {
-      "views": 1154,
-      "likes": 72,
+      "views": 1165,
+      "likes": 73,
       "comments": 2
     },
     "nuxICfGS4Mo": {
-      "views": 883,
+      "views": 897,
       "likes": 5,
       "comments": 0
     },
     "kkp6kK5SYlw": {
-      "views": 0,
+      "views": 8,
       "likes": 0,
-      "comments": 0
+      "comments": 1
     },
     "DA_ECTRFIgQ": {
       "views": 1342,
@@ -1440,7 +1440,7 @@
       "comments": 0
     },
     "U3ze5QWkrkM": {
-      "views": 397,
+      "views": 392,
       "likes": 3,
       "comments": 1
     },
@@ -2686,6 +2686,9 @@
     "141": {
       "at": "2026-12-31T23:21:44.333Z"
     },
+    "142": {
+      "at": "2027-01-01T09:21:44.209Z"
+    },
     "L002": {
       "at": "2026-12-23T17:21:43.571Z"
     },
@@ -2992,9 +2995,9 @@
   },
   "thumbs_error": null,
   "channel": {
-    "subscribers": 153,
+    "subscribers": 154,
     "views": 179094,
-    "videos": 144
+    "videos": 145
   },
   "replies": [
     {
