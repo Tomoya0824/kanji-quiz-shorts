@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T08:21:46.273Z",
+  "updated": "2027-01-02T09:21:46.397Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -915,23 +915,23 @@
       "comments": 2
     },
     "fg0550dZ4B8": {
-      "views": 1569,
-      "likes": 152,
+      "views": 1593,
+      "likes": 157,
       "comments": 0
     },
     "JIo7AFL-K2w": {
-      "views": 1619,
-      "likes": 115,
+      "views": 1624,
+      "likes": 117,
       "comments": 0
     },
     "8mIkjI-Zezs": {
-      "views": 1517,
-      "likes": 124,
+      "views": 1525,
+      "likes": 127,
       "comments": 2
     },
     "EYB1-df16ME": {
-      "views": 1759,
-      "likes": 228,
+      "views": 1763,
+      "likes": 230,
       "comments": 4
     },
     "EYdTDypeheM": {
@@ -945,7 +945,7 @@
       "comments": 2
     },
     "nuxICfGS4Mo": {
-      "views": 905,
+      "views": 1021,
       "likes": 5,
       "comments": 0
     },
@@ -955,17 +955,17 @@
       "comments": 2
     },
     "aYrBNSUjAF8": {
-      "views": 1326,
-      "likes": 66,
+      "views": 1345,
+      "likes": 73,
       "comments": 2
     },
     "_dktO2WM22M": {
-      "views": 1050,
-      "likes": 33,
+      "views": 1073,
+      "likes": 41,
       "comments": 0
     },
     "URubzdG-VDQ": {
-      "views": 0,
+      "views": 10,
       "likes": 0,
       "comments": 0
     },
@@ -1330,7 +1330,7 @@
       "comments": 0
     },
     "2kSTmJZLm1M": {
-      "views": 1190,
+      "views": 1192,
       "likes": 10,
       "comments": 0
     },
@@ -1470,7 +1470,7 @@
       "comments": 0
     },
     "U3ze5QWkrkM": {
-      "views": 469,
+      "views": 477,
       "likes": 3,
       "comments": 1
     },
@@ -2749,6 +2749,9 @@
     "144": {
       "at": "2027-01-01T23:21:42.447Z"
     },
+    "145": {
+      "at": "2027-01-02T09:21:42.448Z"
+    },
     "L002": {
       "at": "2026-12-23T17:21:43.571Z"
     },
@@ -3057,7 +3060,7 @@
   "channel": {
     "subscribers": 158,
     "views": 183680,
-    "videos": 147
+    "videos": 148
   },
   "replies": [
     {
