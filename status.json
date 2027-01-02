@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T14:21:44.055Z",
+  "updated": "2027-01-02T15:21:45.456Z",
   "last_error": null,
   "uploaded": {
     "100": {
@@ -960,14 +960,14 @@
       "comments": 2
     },
     "aYrBNSUjAF8": {
-      "views": 1502,
-      "likes": 92,
+      "views": 1517,
+      "likes": 93,
       "comments": 2
     },
     "_dktO2WM22M": {
-      "views": 1208,
-      "likes": 89,
-      "comments": 0
+      "views": 1242,
+      "likes": 92,
+      "comments": 2
     },
     "URubzdG-VDQ": {
       "views": 908,
@@ -975,8 +975,8 @@
       "comments": 0
     },
     "LSITvqdY10c": {
-      "views": 916,
-      "likes": 62,
+      "views": 1072,
+      "likes": 66,
       "comments": 1
     },
     "DA_ECTRFIgQ": {
@@ -1480,7 +1480,7 @@
       "comments": 0
     },
     "U3ze5QWkrkM": {
-      "views": 516,
+      "views": 526,
       "likes": 3,
       "comments": 1
     },
@@ -1491,7 +1491,7 @@
     }
   },
   "analytics": {
-    "as_of": "2027-01-02",
+    "as_of": "2027-01-03",
     "videos": {
       "3S-Es_p6iPw": {
         "views": 2171,
@@ -3071,17 +3071,11 @@
   },
   "thumbs_error": null,
   "channel": {
-    "subscribers": 162,
+    "subscribers": 163,
     "views": 183680,
     "videos": 149
   },
   "replies": [
-    {
-      "nnn": "103",
-      "at": "2026-12-23T17:04:34.238Z",
-      "comment": "八",
-      "verdict": "correct"
-    },
     {
       "nnn": "103",
       "at": "2026-12-23T17:04:34.995Z",
@@ -3254,6 +3248,12 @@
       "nnn": "143",
       "at": "2027-01-01T14:21:44.533Z",
       "comment": "Bの歯に衣着せぬ😅",
+      "verdict": "correct"
+    },
+    {
+      "nnn": "144",
+      "at": "2027-01-02T15:21:44.056Z",
+      "comment": "Aの一心同体😅",
       "verdict": "correct"
     }
   ],
